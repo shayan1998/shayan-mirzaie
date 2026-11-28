@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shayan Mirzaie — Frontend Lead &amp; Architect</title>
+  <meta
+    name="description"
+    content="Hi, I’m Shayan Mirzaie — Frontend Lead at SnappFood. I build fast web products, lead engineering teams, and create practical AI developer tools."
+  />
+  <meta property="og:title" content="Shayan Mirzaie — Frontend Lead & Architect" />
+  <meta
+    property="og:description"
+    content="7+ years building high-traffic web products, leading frontend teams, and building practical AI tools."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090b0a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Balanced Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shayan Mirzaie</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Systems</a>
+        <a href="#jobs">Jobs</a>
+        <a href="#education">Education</a>
+        <a href="#thoughts">Thoughts</a>
+        <a href="#articles">Articles</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="header-socials" aria-label="Social links">
+          <a class="icon-btn" href="https://github.com/shayan1998" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/shayan-mirzaie-268508154/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a class="icon-btn" href="https://dev.to/leopold2" target="_blank" rel="noopener noreferrer" aria-label="Dev.to" title="Dev.to">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="8 9 11 12 8 15"/><line x1="13" y1="15" x2="16" y2="15"/></svg>
+          </a>
+          <a class="icon-btn" href="https://medium.com/@shayan.mirzaie1998" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <button type="button" id="cmd-open" class="cmd-trigger" aria-label="Open command menu">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-identity reveal">
+              <div class="avatar-wrap">
+                <img
+                  src="assets/avatar.jpg"
+                  alt="Shayan Mirzaie"
+                  class="avatar-img"
+                  width="78"
+                  height="78"
+                />
+              </div>
+              <div>
+                <div class="status-badge">
+                  <span class="status-pulse" aria-hidden="true"></span>
+                  <span>Open to Relocation &amp; Remote</span>
+                </div>
+                <p class="hero-meta-line">
+                  <strong>Frontend Lead</strong> at SnappFood · 7+ years building web products
+                </p>
+              </div>
+            </div>
+
+            <!-- Dual-Lens Switcher with Sliding Indicator -->
+            <div class="lens-bar reveal" id="lens-bar" role="group" aria-label="Perspective switcher">
+              <span class="lens-indicator" id="lens-indicator" aria-hidden="true"></span>
+              <button type="button" class="lens-btn is-active" data-lens="overview" aria-pressed="true">
+                Overview
+              </button>
+              <button type="button" class="lens-btn" data-lens="lead" aria-pressed="false">
+                Engineering Lead
+              </button>
+              <button type="button" class="lens-btn" data-lens="architect" aria-pressed="false">
+                Hands-on Architect
+              </button>
+            </div>
+
+            <h1 class="hero-title text-gradient reveal" id="hero-headline">
+              Hi, I’m Shayan — I build fast web products and lead the teams behind them.
+            </h1>
+
+            <p class="hero-lead reveal" id="hero-lead">
+              I’ve spent the past 7+ years working on high-traffic frontend apps, currently leading the Discovery frontend team at SnappFood. I care a lot about clean architecture, helping engineers grow, and building practical AI tools that make daily work smoother.
+            </p>
+
+            <div class="hero-actions reveal">
+              <a href="#connect" class="btn btn-primary">
+                <span>Let’s Connect</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+
+              <button type="button" class="btn btn-secondary" data-copy-email>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Option 1 (commented out so you can compare / switch back anytime)
+          <aside class="card card-beam hero-glance reveal" aria-label="At a glance">
+            <div class="hero-glance-body" id="hero-glance-body" aria-live="polite">
+              <div class="glance-head">
+                <span class="glance-title">
+                  <span class="brand-dot" aria-hidden="true"></span>
+                  <span>Right now</span>
+                </span>
+                <span class="tag tag-gold">Overview</span>
+              </div>
+              <dl class="glance-list">
+                <div class="glance-row">
+                  <dt>Role</dt>
+                  <dd>Frontend Lead @ SnappFood</dd>
+                </div>
+                <div class="glance-row">
+                  <dt>Scale</dt>
+                  <dd>20M+ MAU · 500K+ daily orders</dd>
+                </div>
+                <div class="glance-row">
+                  <dt>Focus</dt>
+                  <dd>Architecture &amp; AI-native tooling</dd>
+                </div>
+                <div class="glance-row">
+                  <dt>Availability</dt>
+                  <dd>Open to remote &amp; relocation</dd>
+                </div>
+              </dl>
+              <div class="pill-row glance-pills">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">AI SDLC</span>
+              </div>
+            </div>
+          </aside>
+          -->
+
+          <!-- Option 2 (Enhanced): Complex Interactive Architectural Constellation -->
+          <div class="hero-visual reveal" id="hero-visual" data-mode="overview">
+            <div class="orbit-stage" id="orbit-stage">
+              <div class="orbit-glow"></div>
+              <svg class="orbit-svg" viewBox="0 0 420 420" fill="none" role="img" aria-label="Interactive engineering systems constellation">
+                <defs>
+                  <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
+                    <stop offset="45%" stop-color="#34d399" stop-opacity="0.09"/>
+                    <stop offset="75%" stop-color="#2dd4bf" stop-opacity="0.03"/>
+                    <stop offset="100%" stop-color="#090b0a" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.88"/>
+                    <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="sageArc" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e5b869" stop-opacity="0.72"/>
+                    <stop offset="60%" stop-color="#34d399" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="signalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.55"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Ambient Core Halo -->
+                <circle cx="210" cy="210" r="175" fill="url(#coreHalo)"/>
+
+                <!-- Subtle Architectural Crosshair Axes -->
+                <g stroke="rgba(255,255,255,0.045)" stroke-width="1">
+                  <line x1="210" y1="22" x2="210" y2="398"/>
+                  <line x1="22" y1="210" x2="398" y2="210"/>
+                  <line x1="76" y1="76" x2="344" y2="344"/>
+                  <line x1="344" y1="76" x2="76" y2="344"/>
+                </g>
+
+                <!-- Outer Precision Compass Ring -->
+                <g class="ring ring-compass">
+                  <circle cx="210" cy="210" r="192" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="2 9"/>
+                  <path d="M 210 18 A 192 192 0 0 1 368 100" stroke="url(#goldArc)" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 210 402 A 192 192 0 0 1 52 320" stroke="url(#sageArc)" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="210" cy="18" r="2.8" fill="#e5b869"/>
+                  <circle cx="210" cy="402" r="2.5" fill="#6ee7b7" opacity="0.85"/>
+                </g>
+
+                <!-- Outer Orbit Track -->
+                <g class="ring ring-outer">
+                  <circle cx="210" cy="210" r="152" stroke="rgba(255,255,255,0.085)" stroke-width="1"/>
+                  <circle cx="362" cy="210" r="3.5" fill="#e5b869" opacity="0.9"/>
+                  <circle cx="58" cy="210" r="2.5" fill="#f0a899" opacity="0.8"/>
+                  <circle cx="210" cy="58" r="2" fill="#ffffff" opacity="0.5"/>
+                </g>
+
+                <!-- Mid Orbit Track with Glowing Sweep Arc -->
+                <g class="ring ring-mid">
+                  <circle cx="210" cy="210" r="112" stroke="rgba(229,184,105,0.2)" stroke-width="1" stroke-dasharray="14 8"/>
+                  <path d="M 210 98 A 112 112 0 0 1 322 210" stroke="url(#goldArc)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="322" cy="210" r="3" fill="#6ee7b7"/>
+                </g>
+
+                <!-- Inner Rotating Hexagonal Lattice -->
+                <g class="ring ring-inner">
+                  <circle cx="210" cy="210" r="72" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+                  <polygon
+                    points="210,144 267,177 267,243 210,276 153,243 153,177"
+                    stroke="rgba(229,184,105,0.28)"
+                    stroke-width="1"
+                    fill="rgba(229,184,105,0.025)"
+                  />
+                </g>
+
+                <!-- Static Hex Mesh Connecting All 6 Nodes -->
+                <g stroke="rgba(255,255,255,0.09)" stroke-width="1">
+                  <polygon points="210,64 336,137 336,283 210,356 84,283 84,137"/>
+                  <line x1="210" y1="210" x2="210" y2="64"/>
+                  <line x1="210" y1="210" x2="336" y2="137"/>
+                  <line x1="210" y1="210" x2="336" y2="283"/>
+                  <line x1="210" y1="210" x2="210" y2="356"/>
+                  <line x1="210" y1="210" x2="84" y2="283"/>
+                  <line x1="210" y1="210" x2="84" y2="137"/>
+                </g>
+
+                <!-- Animated Signal Pulses Traveling Between Core & Nodes -->
+                <g stroke="url(#signalGrad)" stroke-width="1.4" stroke-linecap="round">
+                  <line x1="210" y1="210" x2="210" y2="64" class="signal-beam beam-1"/>
+                  <line x1="210" y1="210" x2="336" y2="137" class="signal-beam beam-2"/>
+                  <line x1="210" y1="210" x2="336" y2="283" class="signal-beam beam-3"/>
+                  <line x1="210" y1="210" x2="210" y2="356" class="signal-beam beam-4"/>
+                  <line x1="210" y1="210" x2="84" y2="283" class="signal-beam beam-5"/>
+                  <line x1="210" y1="210" x2="84" y2="137" class="signal-beam beam-6"/>
+                </g>
+
+                <!-- Center Core Reactor -->
+                <g class="core-group">
+                  <circle cx="210" cy="210" r="32" fill="#101311" stroke="rgba(52,211,153,0.48)" stroke-width="1.25"/>
+                  <circle cx="210" cy="210" r="22" fill="rgba(52,211,153,0.08)" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 4"/>
+                  <circle cx="210" cy="210" r="7" fill="#34d399" class="core-pulse"/>
+                </g>
+
+                <!-- 6 Interactive System Nodes -->
+                <g class="constellation-node node-ui" transform="translate(210, 64)" data-node-info="UI Craft · React &amp; Next.js at 20M+ MAU">
+                  <circle r="24" fill="#121216" stroke="rgba(255,255,255,0.18)" stroke-width="1.15"/>
+                  <circle r="19" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">UI</text>
+                </g>
+
+                <g class="constellation-node node-team" transform="translate(336, 137)" data-node-info="Leadership · 6 engineers · 5 promoted">
+                  <circle r="25" fill="#121216" stroke="rgba(110,231,183,0.36)" stroke-width="1.15"/>
+                  <circle r="20" fill="none" stroke="rgba(110,231,183,0.1)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">Team</text>
+                </g>
+
+                <g class="constellation-node node-cicd" transform="translate(336, 283)" data-node-info="Delivery · On-demand deploys · -50% CI">
+                  <circle r="25" fill="#121216" stroke="rgba(110,231,183,0.28)" stroke-width="1.15"/>
+                  <circle r="20" fill="none" stroke="rgba(110,231,183,0.08)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">CI/CD</text>
+                </g>
+
+                <g class="constellation-node node-ddd" transform="translate(210, 356)" data-node-info="Architecture · Clean Arch + DDD across 5+ squads">
+                  <circle r="24" fill="#121216" stroke="rgba(229,184,105,0.4)" stroke-width="1.15"/>
+                  <circle r="19" fill="none" stroke="rgba(229,184,105,0.1)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">DDD</text>
+                </g>
+
+                <g class="constellation-node node-bff" transform="translate(84, 283)" data-node-info="Services · Node.js BFF &amp; Turborepo monorepo">
+                  <circle r="24" fill="#121216" stroke="rgba(229,184,105,0.32)" stroke-width="1.15"/>
+                  <circle r="19" fill="none" stroke="rgba(229,184,105,0.08)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">BFF</text>
+                </g>
+
+                <g class="constellation-node node-ai" transform="translate(84, 137)" data-node-info="AI Engineering · Ariadne &amp; agent-ready SDLC">
+                  <circle r="24" fill="#121216" stroke="rgba(240,168,153,0.38)" stroke-width="1.15"/>
+                  <circle r="19" fill="none" stroke="rgba(240,168,153,0.1)" stroke-width="1"/>
+                  <text y="3.5" text-anchor="middle" class="node-label">AI</text>
+                </g>
+              </svg>
+
+              <div class="orbit-caption" id="orbit-caption">
+                <span class="orbit-caption-dot" aria-hidden="true"></span>
+                <span id="orbit-caption-text">Hover a node to inspect the system</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal, Quiet Proof Strip -->
+        <div class="proof-strip reveal" aria-label="Key highlights">
+          <span class="proof-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <strong>20M+</strong> monthly users
+          </span>
+          <span class="proof-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <strong>-40%</strong> JS bundle &amp; CWV lift
+          </span>
+          <span class="proof-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <strong>On-demand</strong> daily deploys
+          </span>
+          <span class="proof-item">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <strong>5 engineers</strong> promoted
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE WORK & ARCHITECTURE ==================== -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>01 · Systems</span>
+            </div>
+            <h2 class="section-title">Things I’ve Built &amp; Architected</h2>
+            <p class="section-subtitle">
+              Click around to see how I approach large frontend codebases and internal developer tools.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- SnappFood Architecture Explorer -->
+          <div class="card showcase-full reveal">
+            <div class="showcase-head">
+              <div class="showcase-head-left">
+                <span class="icon-box">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <div>
+                  <span class="showcase-kicker">SnappFood · Customer Web App</span>
+                  <h3 class="showcase-title">Keeping a Multi-Team Frontend Fast &amp; Clean</h3>
+                </div>
+              </div>
+              <span class="tag">Next.js · Turborepo · Node.js BFF</span>
+            </div>
+
+            <div class="arch-explorer">
+              <div class="arch-stack" id="arch-stack" aria-label="Architecture layers"></div>
+              <div class="arch-detail" id="arch-detail" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Ariadne AI Tooling -->
+          <div class="card card-beam showcase-half reveal">
+            <div class="showcase-head">
+              <div class="showcase-head-left">
+                <span class="icon-box icon-box-rose">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                </span>
+                <div>
+                  <span class="showcase-kicker">Internal AI Tools · SnappFood</span>
+                  <h3 class="showcase-title">Ariadne &amp; AI Tooling</h3>
+                </div>
+              </div>
+            </div>
+            <p class="card-desc" style="margin-bottom: 18px;">
+              Built Ariadne to turn product docs into ready-to-work Jira tickets (one core, three ways to use it), contributed plugins and skills to our internal coding agent, and wrote a Sentry plugin for Claude Code.
+            </p>
+            <div class="shell-tabs" id="ariadne-tabs"></div>
+            <div class="flow-box" id="ariadne-box" aria-live="polite"></div>
+          </div>
+
+          <!-- namespaced-storage -->
+          <div class="card showcase-half reveal">
+            <div class="showcase-head">
+              <div class="showcase-head-left">
+                <span class="icon-box icon-box-sage">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <div>
+                  <span class="showcase-kicker">Open Source · Used at SnappFood</span>
+                  <h3 class="showcase-title">namespaced-storage</h3>
+                </div>
+              </div>
+              <a href="https://github.com/shayan1998" target="_blank" rel="noopener noreferrer" class="tag">
+                GitHub ↗
+              </a>
+            </div>
+            <p class="card-desc" style="margin-bottom: 18px;">
+              Built this when browser storage stopped scaling with our teams — a type-safe, SSR-safe wrapper with an ESLint rule to enforce it and a CLI to audit who owns what.
+            </p>
+            <div class="shell-tabs" id="storage-tabs"></div>
+            <pre class="code-block"><code id="storage-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== JOBS ==================== -->
+    <section id="jobs" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>02 · Experience</span>
+            </div>
+            <h2 class="section-title">Where I’ve Worked</h2>
+          </div>
+        </div>
+
+        <div class="jobs-list" id="jobs-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED EDUCATION SECTION ==================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>03 · Education</span>
+            </div>
+            <h2 class="section-title">Education</h2>
+          </div>
+        </div>
+
+        <div class="education-grid" id="education-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== THOUGHTS ==================== -->
+    <section id="thoughts" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+              <span>04 · Thoughts</span>
+            </div>
+            <h2 class="section-title">A Few Things I’ve Learned Along the Way</h2>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter thoughts">
+            <button type="button" class="filter-pill is-active" data-thought-filter="all">All</button>
+            <button type="button" class="filter-pill" data-thought-filter="ai">AI</button>
+            <button type="button" class="filter-pill" data-thought-filter="leadership">Leadership</button>
+            <button type="button" class="filter-pill" data-thought-filter="architecture">Architecture</button>
+          </div>
+        </div>
+
+        <div class="thoughts-grid" id="thoughts-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTO-UPDATING ARTICLES ==================== -->
+    <section id="articles" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>05 · Articles</span>
+            </div>
+            <h2 class="section-title">Things I’ve Written</h2>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+            <span class="live-sync-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="articles-sync-status">Syncing from Dev.to…</span>
+            </span>
+
+            <div class="filter-row" role="group" aria-label="Filter articles">
+              <button type="button" class="filter-pill is-active" data-article-filter="all">All</button>
+              <button type="button" class="filter-pill" data-article-filter="ai">AI</button>
+              <button type="button" class="filter-pill" data-article-filter="architecture">Architecture</button>
+              <button type="button" class="filter-pill" data-article-filter="leadership">Leadership</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="articles-grid" id="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONNECT ==================== -->
+    <section id="connect" class="section">
+      <div class="container">
+        <div class="card card-beam connect-card reveal">
+          <div>
+            <div class="section-eyebrow">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>06 · Connect</span>
+            </div>
+            <h2 class="section-title">Want to work together or just say hi?</h2>
+            <p class="section-subtitle">
+              I’m open to remote or relocation roles (Senior IC, Staff, or Frontend Lead), and I’m always happy to chat about frontend architecture, AI workflows, or leading engineering teams.
+            </p>
+            <div class="hero-actions" style="margin-top: 26px;">
+              <a href="mailto:shayan.mirzaie1998@gmail.com" class="btn btn-primary">
+                <span>Email Me</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button type="button" class="btn btn-secondary" data-copy-email>
+                shayan.mirzaie1998@gmail.com
+              </button>
+            </div>
+          </div>
+
+          <div class="connect-links">
+            <a class="social-tile" href="https://www.linkedin.com/in/shayan-mirzaie-268508154/" target="_blank" rel="noopener noreferrer">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span>Career &amp; DMs</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a class="social-tile" href="https://github.com/shayan1998" target="_blank" rel="noopener noreferrer">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                <div>
+                  <strong>GitHub</strong>
+                  <span>@shayan1998</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a class="social-tile" href="https://dev.to/leopold2" target="_blank" rel="noopener noreferrer">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="8 9 11 12 8 15"/><line x1="13" y1="15" x2="16" y2="15"/></svg>
+                <div>
+                  <strong>Dev.to</strong>
+                  <span>@leopold2</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a class="social-tile" href="https://medium.com/@shayan.mirzaie1998" target="_blank" rel="noopener noreferrer">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <div>
+                  <strong>Medium</strong>
+                  <span>@shayan.mirzaie1998</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a class="social-tile" href="https://virgool.ir/@shayan-mirzaie" target="_blank" rel="noopener noreferrer">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                <div>
+                  <strong>Virgool</strong>
+                  <span>Persian Articles</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a class="social-tile" href="mailto:shayan.mirzaie1998@gmail.com">
+              <div class="social-tile-left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div>
+                  <strong>Email</strong>
+                  <span>Direct message</span>
+                </div>
+              </div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Shayan Mirzaie · Pure HTML, CSS &amp; Vanilla JS</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> to jump anywhere</span>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal -->
+  <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" style="color: var(--text-muted);" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="text"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Jump to a section, switch lens, copy email..."
+          autocomplete="off"
+        />
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

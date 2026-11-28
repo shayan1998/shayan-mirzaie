@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Shayan Mirzaie avatar placeholder">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#22201d"/>
+      <stop offset="60%" stop-color="#141416"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5b869"/>
+      <stop offset="55%" stop-color="#c49a52"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#e5b869" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#e5b869" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0a0a0c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#bg)"/>
+  <circle cx="120" cy="112" r="96" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="60" y1="0" x2="60" y2="240"/>
+    <line x1="120" y1="0" x2="120" y2="240"/>
+    <line x1="180" y1="0" x2="180" y2="240"/>
+    <line x1="0" y1="60" x2="240" y2="60"/>
+    <line x1="0" y1="120" x2="240" y2="120"/>
+    <line x1="0" y1="180" x2="240" y2="180"/>
+  </g>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="url(#ring)" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="120" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#f4f3ef">SM</text>
+</svg>
