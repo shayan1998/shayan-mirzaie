@@ -1,70 +1,109 @@
 /* ==========================================================================
-   Design Tokens — Obsidian & Refined Emerald Green (Test Palette)
-   High-craft botanical emerald + subtle teal & warm sand secondary accents.
+   Design Tokens — Apple-Inspired Daylight & Titanium Dark
+   Crisp typography, tactile surfaces, hairline dividers, zero visual noise.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Deep Obsidian Charcoal Surfaces (whisper-subtle green-neutral undertone) */
-  --bg-canvas: #090b0a;
-  --bg-elevated: #101311;
-  --bg-surface: rgba(20, 24, 22, 0.74);
-  --bg-surface-hover: rgba(27, 33, 30, 0.9);
-  --bg-surface-solid: #141816;
-  --bg-code: #0c0f0e;
+  /* Surfaces */
+  --bg-canvas: #fbfbfd;
+  --bg-tile: #f5f5f7;
+  --bg-tile-hover: #efeff2;
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(251, 251, 253, 0.78);
+  --bg-segmented: #e8e8ed;
+  --bg-segmented-thumb: #ffffff;
+  --bg-spotlight: rgba(255, 255, 255, 0.88);
 
-  /* Crisp Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.125);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Pro Dark Code Surface (intentionally dark on light canvas, like Apple Pro tiles) */
+  --bg-pro: #1d1d1f;
+  --bg-pro-surface: #141416;
+  --bg-pro-control: rgba(255, 255, 255, 0.08);
+  --bg-pro-thumb: rgba(255, 255, 255, 0.16);
+  --text-pro-primary: #f5f5f7;
+  --text-pro-secondary: #a1a1a6;
+  --border-pro: rgba(255, 255, 255, 0.1);
 
-  /* Typography Colors */
-  --text-primary: #f3f5f4;
-  --text-secondary: #9ca7a1;
-  --text-muted: #6c7771;
-  --text-inverse: #06120d;
+  /* Hairlines */
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --border-subtle: rgba(0, 0, 0, 0.05);
 
-  /* Primary Accent: Refined Emerald Green */
-  --accent-primary: #34d399;
-  --accent-primary-soft: rgba(52, 211, 153, 0.12);
-  --accent-primary-border: rgba(52, 211, 153, 0.34);
+  /* Ink */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --text-inverse: #ffffff;
 
-  /* Distinct Badge & Secondary Accents (Avoids "too much green") */
-  --accent-amber: #e5b869;
-  --accent-amber-soft: rgba(229, 184, 105, 0.11);
-  --accent-amber-border: rgba(229, 184, 105, 0.28);
+  /* Apple Signature Accent */
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-link: #0066cc;
+  --accent-soft: rgba(0, 113, 227, 0.09);
 
-  --accent-sage: #c4b5fd;
-  --accent-sage-soft: rgba(196, 181, 253, 0.11);
-  --accent-sage-border: rgba(196, 181, 253, 0.28);
+  /* Shadows */
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
 
-  --accent-rose: #f0a899;
-  --accent-rose-soft: rgba(240, 168, 153, 0.11);
-  --accent-rose-border: rgba(240, 168, 153, 0.28);
-
-  --glow-warm: rgba(52, 211, 153, 0.13);
-  --glow-soft: rgba(45, 212, 191, 0.08);
-  --spotlight-color: rgba(52, 211, 153, 0.09);
-
-  /* Offline-First System Fonts (0ms load) */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  /* Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 980px;
 
   /* Layout */
-  --container-max: 1040px;
-  --nav-height: 68px;
+  --container-max: 1060px;
+  --nav-height: 52px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-med: 320ms var(--ease-out);
-  --transition-slow: 600ms var(--ease-out);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms var(--ease-apple);
+  --t-med: 340ms var(--ease-spring);
+  --t-slow: 620ms var(--ease-spring);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #000000;
+  --bg-tile: #161617;
+  --bg-tile-hover: #1d1d1f;
+  --bg-elevated: #1d1d1f;
+  --bg-nav: rgba(0, 0, 0, 0.74);
+  --bg-segmented: #242426;
+  --bg-segmented-thumb: #3a3a3c;
+  --bg-spotlight: rgba(28, 28, 30, 0.88);
+
+  --bg-pro: #161617;
+  --bg-pro-surface: #0c0c0d;
+  --bg-pro-control: rgba(255, 255, 255, 0.08);
+  --bg-pro-thumb: rgba(255, 255, 255, 0.16);
+
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #86868b;
+  --text-inverse: #ffffff;
+
+  --accent: #0071e3;
+  --accent-hover: #147ce5;
+  --accent-link: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.15);
+
+  --shadow-thumb: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }

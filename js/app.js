@@ -1,6 +1,6 @@
 /* ==========================================================================
    Shayan Mirzaie — Portfolio Interactivity
-   Smooth animations · Dev.to cover images · Offline cache · Zero dependencies
+   Apple-Inspired · Tactile Segmented Controls · Spotlight · Offline-First
    ========================================================================== */
 
 (function () {
@@ -10,23 +10,6 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const ICONS = {
-    layers:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    server:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>',
-    gauge:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
-    rocket:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
-    arrowRight:
-      '<svg class="icon icon-sm arch-node-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-    graduation:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-    book:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  };
-
   /* ---------- Utilities ---------- */
   function escapeHtml(str = '') {
     return String(str)
@@ -34,13 +17,6 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
-  }
-
-  function triggerFadeSwap(el) {
-    if (!el) return;
-    el.classList.remove('fade-swap');
-    void el.offsetWidth;
-    el.classList.add('fade-swap');
   }
 
   let toastTimer;
@@ -63,7 +39,38 @@
     }
   }
 
-  /* ---------- Scroll Reveal Animations ---------- */
+  /* ---------- Appearance Toggle (Apple Daylight / Titanium Dark) ---------- */
+  function initThemeToggle() {
+    const btn = $('#theme-toggle');
+    const meta = $('#theme-color-meta');
+    if (!btn) return;
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      if (meta) meta.setAttribute('content', isDark ? '#000000' : '#fbfbfd');
+      btn.setAttribute('aria-label', isDark ? 'Switch to light appearance' : 'Switch to dark appearance');
+      try {
+        localStorage.setItem('shayan_theme', isDark ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    btn.setAttribute('aria-label', current === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
+
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
+
+  /* ---------- Subtle Scroll Reveal ---------- */
   let revealObserver;
   function initRevealObserver() {
     if (!('IntersectionObserver' in window)) {
@@ -79,7 +86,7 @@
           revealObserver.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
 
     observeReveals(document);
@@ -93,56 +100,64 @@
     $$('.reveal', root).forEach((el, idx) => {
       if (el.dataset.revealBound) return;
       el.dataset.revealBound = '1';
-      el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+      el.style.transitionDelay = `${Math.min(idx * 45, 180)}ms`;
       revealObserver.observe(el);
     });
   }
 
-  /* ---------- Cursor Spotlight on Cards ---------- */
-  function bindSpotlights(root = document) {
-    $$('.card', root).forEach((card) => {
-      if (card.dataset.spotlightBound) return;
-      card.dataset.spotlightBound = '1';
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
+  /* ---------- Sliding Segmented & Sidebar Helpers ---------- */
+  const crossfadeTimers = new WeakMap();
+
+  function crossfadeSwap(el, updateFn) {
+    if (!el) return;
+    el.classList.add('smooth-panel');
+    clearTimeout(crossfadeTimers.get(el));
+    el.classList.add('is-fading');
+    const timer = setTimeout(() => {
+      updateFn();
+      requestAnimationFrame(() => el.classList.remove('is-fading'));
+    }, 155);
+    crossfadeTimers.set(el, timer);
   }
 
-  /* ---------- Dual-Lens Switcher (Silky Moving Toggle + Slow Crossfade) ---------- */
+  function moveHorizontalThumb(container, thumb, activeBtn, animate = true) {
+    if (!container || !thumb || !activeBtn) return;
+    thumb.classList.toggle('is-animated', animate);
+    thumb.style.width = `${activeBtn.offsetWidth}px`;
+    thumb.style.height = `${activeBtn.offsetHeight}px`;
+    thumb.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+    thumb.classList.add('is-ready');
+  }
+
+  function moveVerticalThumb(container, thumb, activeBtn, animate = true) {
+    if (!container || !thumb || !activeBtn) return;
+    thumb.classList.toggle('is-animated', animate);
+    thumb.style.height = `${activeBtn.offsetHeight}px`;
+    thumb.style.transform = `translate3d(0, ${activeBtn.offsetTop}px, 0)`;
+    thumb.classList.add('is-ready');
+  }
+
+  /* ---------- Hero Perspective Segmented Control + Live Spec Sheet ---------- */
   let currentLens = 'overview';
   let lensSwapTimer = null;
-
-  function moveLensIndicator(activeBtn, animate = true) {
-    const indicator = $('#lens-indicator');
-    if (!indicator || !activeBtn) return;
-
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.width = `${activeBtn.offsetWidth}px`;
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
-  }
 
   function setLens(lens) {
     const copy = DATA.lensCopy[lens];
     if (!copy || lens === currentLens) return;
     currentLens = lens;
 
+    const bar = $('#lens-bar');
+    const thumb = $('#lens-indicator');
     let activeBtn = null;
-    $$('.lens-btn').forEach((btn) => {
+
+    $$('.segmented-btn', bar).forEach((btn) => {
       const active = btn.dataset.lens === lens;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
       if (active) activeBtn = btn;
     });
 
-    moveLensIndicator(activeBtn, true);
-
-    const visualEl = $('#hero-visual');
-    if (visualEl) visualEl.dataset.mode = lens;
+    moveHorizontalThumb(bar, thumb, activeBtn, true);
 
     const headlineEl = $('#hero-headline');
     const leadEl = $('#hero-lead');
@@ -161,27 +176,21 @@
       if (glanceEl && copy.glance) {
         const g = copy.glance;
         glanceEl.innerHTML = `
-          <div class="glance-head">
-            <span class="glance-title">
-              <span class="brand-dot" aria-hidden="true"></span>
-              <span>${escapeHtml(g.title)}</span>
-            </span>
-            <span class="tag tag-gold">${escapeHtml(g.badge)}</span>
+          <div class="spec-head">
+            <span class="spec-title">${escapeHtml(g.title)}</span>
+            <span class="spec-badge">${escapeHtml(g.badge)}</span>
           </div>
-          <dl class="glance-list">
+          <dl class="spec-list">
             ${g.rows
               .map(
                 (r) => `
-              <div class="glance-row">
+              <div class="spec-row">
                 <dt>${escapeHtml(r.label)}</dt>
                 <dd>${escapeHtml(r.value)}</dd>
               </div>`
               )
               .join('')}
           </dl>
-          <div class="pill-row glance-pills">
-            ${g.pills.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join('')}
-          </div>
         `;
       }
 
@@ -190,82 +199,21 @@
         leadEl.classList.remove('is-fading');
         if (glanceEl) glanceEl.classList.remove('is-fading');
       });
-    }, 210);
+    }, 160);
   }
 
-  /* ---------- Subtle 3D Tilt & Node Inspector on Hero Visual ---------- */
-  function initHeroVisualParallax() {
-    const visual = $('#hero-visual');
-    const stage = $('#orbit-stage');
-    const caption = $('#orbit-caption');
-    const captionText = $('#orbit-caption-text');
-    if (!visual || !stage) return;
+  function initHeroLens() {
+    const bar = $('#lens-bar');
+    const thumb = $('#lens-indicator');
+    if (!bar || !thumb) return;
 
-    const defaultCaption = 'Hover a node to inspect the system';
-
-    visual.addEventListener('pointermove', (e) => {
-      const rect = visual.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const dx = (nx * 14).toFixed(1);
-      const dy = (ny * 14).toFixed(1);
-      const rx = (-ny * 7).toFixed(1);
-      const ry = (nx * 7).toFixed(1);
-      stage.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    $$('.segmented-btn', bar).forEach((btn) => {
+      btn.addEventListener('click', () => setLens(btn.dataset.lens));
     });
 
-    visual.addEventListener('pointerleave', () => {
-      stage.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
-      if (caption && captionText) {
-        caption.classList.remove('is-active');
-        captionText.textContent = defaultCaption;
-      }
-    });
-
-    $$('.constellation-node', visual).forEach((node) => {
-      node.addEventListener('pointerenter', () => {
-        if (!caption || !captionText) return;
-        captionText.textContent = node.dataset.nodeInfo || defaultCaption;
-        caption.classList.add('is-active');
-      });
-      node.addEventListener('pointerleave', () => {
-        if (!caption || !captionText) return;
-        caption.classList.remove('is-active');
-        captionText.textContent = defaultCaption;
-      });
-    });
-  }
-
-  /* ---------- Reusable Smooth Sliding & Crossfade Helpers ---------- */
-  const crossfadeTimers = new WeakMap();
-
-  function crossfadeSwap(el, updateFn) {
-    if (!el) return;
-    el.classList.add('smooth-panel');
-    clearTimeout(crossfadeTimers.get(el));
-    el.classList.add('is-fading');
-    const timer = setTimeout(() => {
-      updateFn();
-      requestAnimationFrame(() => el.classList.remove('is-fading'));
-    }, 185);
-    crossfadeTimers.set(el, timer);
-  }
-
-  function moveHorizontalPill(container, indicator, activeBtn, animate = true) {
-    if (!container || !indicator || !activeBtn) return;
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.width = `${activeBtn.offsetWidth}px`;
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
-  }
-
-  function moveVerticalPill(container, indicator, activeBtn, animate = true) {
-    if (!container || !indicator || !activeBtn) return;
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(0, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
+    const sync = () => moveHorizontalThumb(bar, thumb, $('.segmented-btn.is-active', bar), false);
+    requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
   }
 
   /* ---------- Interactive Architecture Explorer ---------- */
@@ -283,14 +231,11 @@
         .map(
           (layer) => `
           <button type="button" class="arch-node ${layer.id === activeId ? 'is-active' : ''}" data-arch="${layer.id}">
-            <div class="arch-node-left">
-              ${ICONS[layer.icon] || ICONS.layers}
-              <div>
-                <span class="arch-node-title">${escapeHtml(layer.title)}</span>
-                <span class="arch-node-sub">${escapeHtml(layer.sub)}</span>
-              </div>
+            <div class="arch-node-text">
+              <span class="arch-node-title">${escapeHtml(layer.title)}</span>
+              <span class="arch-node-sub">${escapeHtml(layer.sub)}</span>
             </div>
-            ${ICONS.arrowRight}
+            <span class="arch-node-chevron" aria-hidden="true">›</span>
           </button>`
         )
         .join('');
@@ -301,7 +246,7 @@
       const active = DATA.archLayers.find((l) => l.id === activeId) || DATA.archLayers[0];
       detailEl.innerHTML = `
         <div>
-          <span class="tag tag-gold">${escapeHtml(active.badge)}</span>
+          <span class="arch-badge">${escapeHtml(active.badge)}</span>
           <h4>${escapeHtml(active.detailTitle)}</h4>
           <p>${escapeHtml(active.detailDesc)}</p>
         </div>
@@ -312,15 +257,16 @@
     }
 
     renderDetail();
-    requestAnimationFrame(() => moveVerticalPill(stackEl, indicator, $('.arch-node.is-active', stackEl), false));
-    window.addEventListener('resize', () => moveVerticalPill(stackEl, indicator, $('.arch-node.is-active', stackEl), false));
+    const sync = () => moveVerticalThumb(stackEl, indicator, $('.arch-node.is-active', stackEl), false);
+    requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
 
     $$('.arch-node', stackEl).forEach((btn) => {
       btn.addEventListener('click', () => {
         if (activeId === btn.dataset.arch) return;
         activeId = btn.dataset.arch;
         $$('.arch-node', stackEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveVerticalPill(stackEl, indicator, btn, true);
+        moveVerticalThumb(stackEl, indicator, btn, true);
         crossfadeSwap(detailEl, renderDetail);
       });
     });
@@ -336,17 +282,17 @@
     boxEl.classList.add('smooth-panel');
 
     tabsEl.innerHTML =
-      `<span class="tab-indicator" aria-hidden="true"></span>` +
+      `<span class="segmented-thumb" aria-hidden="true"></span>` +
       Object.entries(DATA.ariadneShells)
         .map(
           ([key, item]) => `
-          <button type="button" class="shell-tab ${key === activeKey ? 'is-active' : ''}" data-shell="${key}">
+          <button type="button" class="segmented-btn ${key === activeKey ? 'is-active' : ''}" data-shell="${key}" role="tab" aria-selected="${key === activeKey}">
             ${escapeHtml(item.label)}
           </button>`
         )
         .join('');
 
-    const indicator = $('.tab-indicator', tabsEl);
+    const thumb = $('.segmented-thumb', tabsEl);
 
     function renderBox() {
       const current = DATA.ariadneShells[activeKey];
@@ -356,25 +302,30 @@
             .map(
               (step, idx) =>
                 `<span class="flow-step ${idx === 1 ? 'is-core' : ''}">${escapeHtml(step)}</span>${
-                  idx < current.pipeline.length - 1 ? '<span class="flow-arrow">→</span>' : ''
+                  idx < current.pipeline.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : ''
                 }`
             )
             .join('')}
         </div>
-        <p class="card-desc">${escapeHtml(current.summary)}</p>
+        <p class="ariadne-summary">${escapeHtml(current.summary)}</p>
       `;
     }
 
     renderBox();
-    requestAnimationFrame(() => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-    window.addEventListener('resize', () => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
+    const sync = () => moveHorizontalThumb(tabsEl, thumb, $('.segmented-btn.is-active', tabsEl), false);
+    requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
 
-    $$('.shell-tab', tabsEl).forEach((btn) => {
+    $$('.segmented-btn', tabsEl).forEach((btn) => {
       btn.addEventListener('click', () => {
         if (activeKey === btn.dataset.shell) return;
         activeKey = btn.dataset.shell;
-        $$('.shell-tab', tabsEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveHorizontalPill(tabsEl, indicator, btn, true);
+        $$('.segmented-btn', tabsEl).forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        moveHorizontalThumb(tabsEl, thumb, btn, true);
         crossfadeSwap(boxEl, renderBox);
       });
     });
@@ -390,38 +341,43 @@
     codeEl.classList.add('smooth-panel');
 
     tabsEl.innerHTML =
-      `<span class="tab-indicator" aria-hidden="true"></span>` +
+      `<span class="segmented-thumb" aria-hidden="true"></span>` +
       Object.entries(DATA.storageTabs)
         .map(
           ([key, item]) => `
-          <button type="button" class="shell-tab ${key === activeKey ? 'is-active' : ''}" data-storage="${key}">
+          <button type="button" class="segmented-btn ${key === activeKey ? 'is-active' : ''}" data-storage="${key}" role="tab" aria-selected="${key === activeKey}">
             ${escapeHtml(item.label)}
           </button>`
         )
         .join('');
 
-    const indicator = $('.tab-indicator', tabsEl);
+    const thumb = $('.segmented-thumb', tabsEl);
 
     function renderCode() {
       codeEl.textContent = DATA.storageTabs[activeKey].code;
     }
 
     renderCode();
-    requestAnimationFrame(() => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-    window.addEventListener('resize', () => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
+    const sync = () => moveHorizontalThumb(tabsEl, thumb, $('.segmented-btn.is-active', tabsEl), false);
+    requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
 
-    $$('.shell-tab', tabsEl).forEach((btn) => {
+    $$('.segmented-btn', tabsEl).forEach((btn) => {
       btn.addEventListener('click', () => {
         if (activeKey === btn.dataset.storage) return;
         activeKey = btn.dataset.storage;
-        $$('.shell-tab', tabsEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveHorizontalPill(tabsEl, indicator, btn, true);
+        $$('.segmented-btn', tabsEl).forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        moveHorizontalThumb(tabsEl, thumb, btn, true);
         crossfadeSwap(codeEl, renderCode);
       });
     });
   }
 
-  /* ---------- Jobs Renderer ---------- */
+  /* ---------- Experience Renderer (Editorial Hairline Timeline) ---------- */
   function renderJobs() {
     const container = $('#jobs-list');
     if (!container) return;
@@ -429,7 +385,7 @@
     container.innerHTML = DATA.jobs
       .map(
         (job) => `
-        <article class="card job-card reveal">
+        <article class="job-row reveal">
           <div>
             <div class="job-period">${escapeHtml(job.period)}</div>
             <div class="job-company">${escapeHtml(job.company)}</div>
@@ -445,32 +401,28 @@
                    </ul>`
                 : ''
             }
-            <div class="pill-row">
-              ${job.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+            <div class="meta-tags">
+              ${job.tags.map((t) => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
         </article>`
       )
       .join('');
 
-    bindSpotlights(container);
     observeReveals(container);
   }
 
-  /* ---------- Dedicated Education Renderer (2 Degrees) ---------- */
+  /* ---------- Education Renderer ---------- */
   function renderEducation() {
     const container = $('#education-grid');
     if (!container || !DATA.education) return;
 
     container.innerHTML = DATA.education
       .map(
-        (edu, idx) => `
-        <article class="card edu-card reveal">
+        (edu) => `
+        <article class="edu-tile reveal">
           <div>
-            <div class="edu-top">
-              <span class="icon-box ${idx === 1 ? 'icon-box-sage' : ''}">${ICONS.graduation}</span>
-              <span class="tag ${idx === 0 ? 'tag-gold' : 'tag-sage'}">${escapeHtml(edu.level)}</span>
-            </div>
+            <div class="edu-level">${escapeHtml(edu.level)}</div>
             <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
             <p class="edu-school">${escapeHtml(edu.school)}</p>
           </div>
@@ -482,11 +434,10 @@
       )
       .join('');
 
-    bindSpotlights(container);
     observeReveals(container);
   }
 
-  /* ---------- Thoughts Renderer & Filter ---------- */
+  /* ---------- Notes (Thoughts) Renderer & Filter ---------- */
   let thoughtFilter = 'all';
 
   function renderThoughts(animate = false) {
@@ -498,26 +449,20 @@
         ? DATA.thoughts
         : DATA.thoughts.filter((t) => t.category === thoughtFilter);
 
-    const tagClass = (cat) =>
-      cat === 'ai' ? 'tag-gold' : cat === 'leadership' ? 'tag-sage' : 'tag-rose';
-
     container.innerHTML = list
       .map(
         (t) => `
-        <article class="card thought-card ${animate ? 'fade-swap' : 'reveal'}">
+        <article class="note-tile ${animate ? 'fade-swap' : 'reveal'}">
           <div>
-            <span class="tag ${tagClass(t.category)}" style="margin-bottom: 16px;">${escapeHtml(t.label)}</span>
-            <h3 class="thought-quote">“${escapeHtml(t.quote)}”</h3>
-            <p class="thought-body">${escapeHtml(t.body)}</p>
+            <div class="note-category">${escapeHtml(t.label)}</div>
+            <h3 class="note-quote">“${escapeHtml(t.quote)}”</h3>
+            <p class="note-body">${escapeHtml(t.body)}</p>
           </div>
-          <div class="thought-footer">
-            <span>${escapeHtml(t.context)}</span>
-          </div>
+          <div class="note-source">${escapeHtml(t.context)}</div>
         </article>`
       )
       .join('');
 
-    bindSpotlights(container);
     if (!animate) observeReveals(container);
   }
 
@@ -531,7 +476,7 @@
     });
   }
 
-  /* ---------- Auto-Updating Articles with Cover Images & Offline Cache ---------- */
+  /* ---------- Writing (Auto-Updating Dev.to Articles) ---------- */
   const CACHE_KEY = 'shayan_devto_articles_v3';
   const EXCLUDED = (DATA.excludedArticles || []).map((s) => s.toLowerCase());
   const isExcludedArticle = (url = '') => EXCLUDED.some((pattern) => url.toLowerCase().includes(pattern));
@@ -572,7 +517,7 @@
       articleFilter === 'all' ? articles : articles.filter((a) => a.category === articleFilter);
 
     if (!list.length) {
-      container.innerHTML = `<div class="card"><p class="card-desc">No articles in this topic yet — explore the full archive on <a href="${DATA.profile.links.devto}" target="_blank" rel="noopener" style="color: var(--accent-primary);">Dev.to</a>.</p></div>`;
+      container.innerHTML = `<div class="note-tile"><p class="note-body">No articles in this topic yet — explore the full archive on <a href="${DATA.profile.links.devto}" target="_blank" rel="noopener" style="color: var(--accent-link);">Dev.to</a>.</p></div>`;
       return;
     }
 
@@ -580,12 +525,12 @@
       .slice(0, 6)
       .map(
         (a) => `
-        <a class="card article-card ${animate ? 'fade-swap' : 'reveal'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
+        <a class="article-card ${animate ? 'fade-swap' : 'reveal'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
           <div class="article-cover-wrap">
             ${
               a.coverImage
                 ? `<img class="article-cover" src="${escapeHtml(a.coverImage)}" alt="${escapeHtml(a.title)}" loading="lazy" decoding="async" />`
-                : `<div class="article-cover-fallback">${ICONS.book}<span>${escapeHtml(a.category || 'Article')}</span></div>`
+                : `<div class="article-cover-fallback">${escapeHtml(a.category || 'Article')}</div>`
             }
           </div>
           <div class="article-body">
@@ -594,36 +539,26 @@
                 <span>${escapeHtml(a.publishedAt)}</span>
                 <span>·</span>
                 <span>${escapeHtml(a.readingTime)} min read</span>
-                ${a.reactions ? `<span>·</span><span>♥ ${escapeHtml(a.reactions)}</span>` : ''}
+                ${a.reactions ? `<span>·</span><span>${escapeHtml(a.reactions)} likes</span>` : ''}
               </div>
               <h3 class="article-title">${escapeHtml(a.title)}</h3>
               <p class="article-desc">${escapeHtml(a.description || '')}</p>
             </div>
-            <div class="article-bottom">
-              <div class="pill-row">
-                ${(a.tags || [])
-                  .slice(0, 2)
-                  .map((t) => `<span class="tag">#${escapeHtml(t)}</span>`)
-                  .join('')}
-              </div>
-              <span class="article-read">Read →</span>
-            </div>
+            <span class="article-read">Read article ›</span>
           </div>
         </a>`
       )
       .join('');
 
-    // Graceful offline fallback if a cover image fails to load
     $$('.article-cover', container).forEach((img) => {
       img.addEventListener('error', () => {
         const wrap = img.parentElement;
         if (wrap) {
-          wrap.innerHTML = `<div class="article-cover-fallback">${ICONS.book}<span>Dev.to Article</span></div>`;
+          wrap.innerHTML = `<div class="article-cover-fallback">Article</div>`;
         }
       });
     });
 
-    bindSpotlights(container);
     if (!animate) observeReveals(container);
   }
 
@@ -665,7 +600,7 @@
       renderArticles(true);
       if (badge) badge.textContent = `Synced from Dev.to · ${articles.length} posts`;
     } catch {
-      if (badge) badge.textContent = 'Offline / Cached archive ready';
+      if (badge) badge.textContent = 'Offline archive ready';
     }
   }
 
@@ -679,8 +614,8 @@
     });
   }
 
-  /* ---------- Command Palette (⌘K) ---------- */
-  function initCommandPalette() {
+  /* ---------- macOS Spotlight (⌘K) ---------- */
+  function initSpotlight() {
     const backdrop = $('#cmd-backdrop');
     const input = $('#cmd-input');
     const listEl = $('#cmd-list');
@@ -688,15 +623,16 @@
     if (!backdrop || !input || !listEl) return;
 
     const actions = [
-      { label: 'Jump to Systems & Architecture', hint: '#work', run: () => location.assign('#work') },
-      { label: 'Jump to Experience', hint: '#jobs', run: () => location.assign('#jobs') },
-      { label: 'Jump to Education', hint: '#education', run: () => location.assign('#education') },
-      { label: 'Jump to Thoughts', hint: '#thoughts', run: () => location.assign('#thoughts') },
-      { label: 'Jump to Articles', hint: '#articles', run: () => location.assign('#articles') },
-      { label: 'Jump to Connect', hint: '#connect', run: () => location.assign('#connect') },
-      { label: 'Lens → Engineering Lead', hint: 'Hero', run: () => { setLens('lead'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      { label: 'Lens → Hands-on Architect', hint: 'Hero', run: () => { setLens('architect'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      { label: 'Lens → Overview', hint: 'Hero', run: () => { setLens('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Systems & Architecture', hint: '#work', run: () => location.assign('#work') },
+      { label: 'Experience', hint: '#jobs', run: () => location.assign('#jobs') },
+      { label: 'Education', hint: '#education', run: () => location.assign('#education') },
+      { label: 'Notes', hint: '#thoughts', run: () => location.assign('#thoughts') },
+      { label: 'Writing & Articles', hint: '#articles', run: () => location.assign('#articles') },
+      { label: 'Contact', hint: '#connect', run: () => location.assign('#connect') },
+      { label: 'Perspective → Engineering Lead', hint: 'Hero', run: () => { setLens('lead'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Perspective → Hands-on Architect', hint: 'Hero', run: () => { setLens('architect'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Perspective → Overview', hint: 'Hero', run: () => { setLens('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Toggle Light / Dark Appearance', hint: 'Theme', run: () => $('#theme-toggle')?.click() },
       { label: 'Copy Email', hint: DATA.profile.email, run: () => copyEmail() },
       { label: 'Open GitHub', hint: 'github.com/shayan1998', run: () => window.open(DATA.profile.links.github, '_blank', 'noopener') },
       { label: 'Open LinkedIn', hint: 'linkedin.com', run: () => window.open(DATA.profile.links.linkedin, '_blank', 'noopener') },
@@ -808,14 +744,11 @@
 
   /* ---------- Boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initRevealObserver();
-    bindSpotlights();
-    $$('.lens-btn').forEach((btn) => btn.addEventListener('click', () => setLens(btn.dataset.lens)));
-    requestAnimationFrame(() => moveLensIndicator($('.lens-btn.is-active'), false));
-    window.addEventListener('resize', () => moveLensIndicator($('.lens-btn.is-active'), false));
+    initHeroLens();
     $$('[data-copy-email]').forEach((btn) => btn.addEventListener('click', copyEmail));
 
-    initHeroVisualParallax();
     initArchitectureExplorer();
     initAriadneExplorer();
     initStorageTabs();
@@ -826,7 +759,7 @@
     initArticleFilters();
     renderArticles();
     syncDevtoArticles();
-    initCommandPalette();
+    initSpotlight();
     initScrollSpy();
     registerServiceWorker();
 
