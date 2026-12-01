@@ -1,70 +1,84 @@
 /* ==========================================================================
-   Design Tokens — Obsidian & Refined Emerald Green (Test Palette)
-   High-craft botanical emerald + subtle teal & warm sand secondary accents.
+   Design Tokens — Stripe / Linear Precision Craft
+   Visible 1px structural rails, matte slate surfaces, disciplined indigo accent.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Deep Obsidian Charcoal Surfaces (whisper-subtle green-neutral undertone) */
-  --bg-canvas: #090b0a;
-  --bg-elevated: #101311;
-  --bg-surface: rgba(20, 24, 22, 0.74);
-  --bg-surface-hover: rgba(27, 33, 30, 0.9);
-  --bg-surface-solid: #141816;
-  --bg-code: #0c0f0e;
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --bg-hover: #f0f2f5;
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.86);
+  --bg-code: #0f1117;
+  --bg-code-bar: #161922;
 
-  /* Crisp Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.125);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Structural Hairlines */
+  --line: #e6e8ec;
+  --line-strong: #d0d5dd;
+  --line-subtle: #f0f2f5;
 
-  /* Typography Colors */
-  --text-primary: #f3f5f4;
-  --text-secondary: #9ca7a1;
-  --text-muted: #6c7771;
-  --text-inverse: #06120d;
+  /* Ink */
+  --ink-primary: #0a0c10;
+  --ink-secondary: #545b68;
+  --ink-muted: #848c9a;
+  --ink-inverse: #ffffff;
 
-  /* Primary Accent: Refined Emerald Green */
-  --accent-primary: #34d399;
-  --accent-primary-soft: rgba(52, 211, 153, 0.12);
-  --accent-primary-border: rgba(52, 211, 153, 0.34);
+  /* Disciplined Accent (Stripe / Linear Indigo) */
+  --accent: #5e5ce6;
+  --accent-hover: #4e4cd4;
+  --accent-soft: rgba(94, 92, 230, 0.08);
+  --accent-border: rgba(94, 92, 230, 0.28);
 
-  /* Distinct Badge & Secondary Accents (Avoids "too much green") */
-  --accent-amber: #e5b869;
-  --accent-amber-soft: rgba(229, 184, 105, 0.11);
-  --accent-amber-border: rgba(229, 184, 105, 0.28);
+  /* Status Emerald (subtle, non-glowing) */
+  --status-ok: #10b981;
 
-  --accent-sage: #c4b5fd;
-  --accent-sage-soft: rgba(196, 181, 253, 0.11);
-  --accent-sage-border: rgba(196, 181, 253, 0.28);
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(10, 12, 16, 0.04);
+  --shadow-sm: 0 4px 14px rgba(10, 12, 16, 0.06);
+  --shadow-modal: 0 24px 64px rgba(10, 12, 16, 0.16), 0 0 0 1px rgba(10, 12, 16, 0.07);
 
-  --accent-rose: #f0a899;
-  --accent-rose-soft: rgba(240, 168, 153, 0.11);
-  --accent-rose-border: rgba(240, 168, 153, 0.28);
-
-  --glow-warm: rgba(52, 211, 153, 0.13);
-  --glow-soft: rgba(45, 212, 191, 0.08);
-  --spotlight-color: rgba(52, 211, 153, 0.09);
-
-  /* Offline-First System Fonts (0ms load) */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  /* Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-
   /* Layout */
-  --container-max: 1040px;
-  --nav-height: 68px;
+  --container-max: 1120px;
+  --nav-height: 56px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-med: 320ms var(--ease-out);
-  --transition-slow: 600ms var(--ease-out);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #0b0c0e;
+  --bg-subtle: #111317;
+  --bg-hover: #181b21;
+  --bg-elevated: #14161b;
+  --bg-nav: rgba(11, 12, 14, 0.84);
+  --bg-code: #08090c;
+  --bg-code-bar: #101218;
+
+  --line: #21242b;
+  --line-strong: #323742;
+  --line-subtle: #181a20;
+
+  --ink-primary: #eef0f4;
+  --ink-secondary: #98a0ad;
+  --ink-muted: #69707d;
+  --ink-inverse: #0b0c0e;
+
+  --accent: #7c7aff;
+  --accent-hover: #918fff;
+  --accent-soft: rgba(124, 122, 255, 0.14);
+  --accent-border: rgba(124, 122, 255, 0.35);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
