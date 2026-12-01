@@ -3,7 +3,7 @@
    Caches the app shell + Dev.to articles so the portfolio works offline.
    ========================================================================== */
 
-const CACHE_NAME = 'shayan-portfolio-v21';
+const CACHE_NAME = 'shayan-portfolio-v25';
 const APP_SHELL = [
   './',
   './index.html',
