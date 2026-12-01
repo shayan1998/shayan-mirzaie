@@ -1,70 +1,115 @@
 /* ==========================================================================
-   Design Tokens — Obsidian & Refined Emerald Green (Test Palette)
-   High-craft botanical emerald + subtle teal & warm sand secondary accents.
+   Design Tokens — macOS Desktop Portfolio (Light & Dark Appearance)
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Deep Obsidian Charcoal Surfaces (whisper-subtle green-neutral undertone) */
-  --bg-canvas: #090b0a;
-  --bg-elevated: #101311;
-  --bg-surface: rgba(20, 24, 22, 0.74);
-  --bg-surface-hover: rgba(27, 33, 30, 0.9);
-  --bg-surface-solid: #141816;
-  --bg-code: #0c0f0e;
+  /* Wallpaper (Sonoma Daylight Studio) */
+  --wallpaper:
+    radial-gradient(ellipse 80% 65% at 15% 18%, rgba(255, 224, 194, 0.72), transparent 62%),
+    radial-gradient(ellipse 75% 70% at 86% 20%, rgba(186, 214, 247, 0.78), transparent 60%),
+    radial-gradient(ellipse 85% 75% at 72% 88%, rgba(196, 222, 212, 0.72), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 22% 84%, rgba(235, 220, 240, 0.65), transparent 60%),
+    linear-gradient(145deg, #f3f1ee 0%, #e7edf5 52%, #e9efe9 100%);
 
-  /* Crisp Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.125);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Chrome & Surfaces */
+  --menubar-bg: rgba(252, 252, 254, 0.68);
+  --menubar-border: rgba(0, 0, 0, 0.08);
+  --dock-bg: rgba(255, 255, 255, 0.48);
+  --dock-border: rgba(255, 255, 255, 0.55);
+  --dock-shadow: 0 18px 42px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
-  /* Typography Colors */
-  --text-primary: #f3f5f4;
-  --text-secondary: #9ca7a1;
-  --text-muted: #6c7771;
-  --text-inverse: #06120d;
+  --window-bg: rgba(255, 255, 255, 0.94);
+  --window-sidebar: rgba(244, 244, 247, 0.86);
+  --window-titlebar: rgba(248, 248, 250, 0.9);
+  --window-border: rgba(0, 0, 0, 0.12);
+  --window-shadow: 0 24px 64px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --window-shadow-active: 0 32px 84px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
 
-  /* Primary Accent: Refined Emerald Green */
-  --accent-primary: #34d399;
-  --accent-primary-soft: rgba(52, 211, 153, 0.12);
-  --accent-primary-border: rgba(52, 211, 153, 0.34);
+  --widget-bg: rgba(255, 255, 255, 0.64);
+  --widget-border: rgba(255, 255, 255, 0.68);
+  --widget-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
 
-  /* Distinct Badge & Secondary Accents (Avoids "too much green") */
-  --accent-amber: #e5b869;
-  --accent-amber-soft: rgba(229, 184, 105, 0.11);
-  --accent-amber-border: rgba(229, 184, 105, 0.28);
+  --surface-subtle: #f5f5f7;
+  --surface-hover: rgba(0, 0, 0, 0.045);
+  --surface-elevated: #ffffff;
+  --segmented-bg: rgba(0, 0, 0, 0.065);
+  --segmented-thumb: #ffffff;
+  --border-hairline: rgba(0, 0, 0, 0.085);
 
-  --accent-sage: #c4b5fd;
-  --accent-sage-soft: rgba(196, 181, 253, 0.11);
-  --accent-sage-border: rgba(196, 181, 253, 0.28);
+  /* Ink */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --text-on-wallpaper: #1d1d1f;
 
-  --accent-rose: #f0a899;
-  --accent-rose-soft: rgba(240, 168, 153, 0.11);
-  --accent-rose-border: rgba(240, 168, 153, 0.28);
+  /* System Accents */
+  --accent: #007aff;
+  --accent-hover: #0066d6;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --notes-yellow: #d99b00;
+  --notes-soft: rgba(255, 204, 0, 0.18);
 
-  --glow-warm: rgba(52, 211, 153, 0.13);
-  --glow-soft: rgba(45, 212, 191, 0.08);
-  --spotlight-color: rgba(52, 211, 153, 0.09);
+  /* Terminal */
+  --term-bg: #1c1c1e;
+  --term-titlebar: #28282b;
+  --term-text: #f2f2f7;
+  --term-muted: #98989d;
+  --term-accent: #32d74b;
+  --term-blue: #64d2ff;
 
-  /* Offline-First System Fonts (0ms load) */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  /* Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-
-  /* Layout */
-  --container-max: 1040px;
-  --nav-height: 68px;
-
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-med: 320ms var(--ease-out);
-  --transition-slow: 600ms var(--ease-out);
+  --ease-mac: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Wallpaper (Sonoma Midnight) */
+  --wallpaper:
+    radial-gradient(ellipse 75% 65% at 16% 18%, rgba(56, 86, 138, 0.55), transparent 62%),
+    radial-gradient(ellipse 75% 70% at 86% 24%, rgba(36, 98, 114, 0.45), transparent 60%),
+    radial-gradient(ellipse 80% 75% at 70% 88%, rgba(78, 52, 112, 0.42), transparent 62%),
+    linear-gradient(155deg, #0b0e14 0%, #111622 50%, #0d1118 100%);
+
+  --menubar-bg: rgba(24, 24, 28, 0.68);
+  --menubar-border: rgba(255, 255, 255, 0.1);
+  --dock-bg: rgba(34, 34, 38, 0.56);
+  --dock-border: rgba(255, 255, 255, 0.16);
+  --dock-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --window-bg: rgba(28, 28, 30, 0.94);
+  --window-sidebar: rgba(36, 36, 39, 0.88);
+  --window-titlebar: rgba(38, 38, 41, 0.92);
+  --window-border: rgba(255, 255, 255, 0.13);
+  --window-shadow: 0 26px 70px rgba(0, 0, 0, 0.52);
+  --window-shadow-active: 0 36px 96px rgba(0, 0, 0, 0.68);
+
+  --widget-bg: rgba(30, 30, 34, 0.62);
+  --widget-border: rgba(255, 255, 255, 0.14);
+  --widget-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+
+  --surface-subtle: #242426;
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-elevated: #2c2c2e;
+  --segmented-bg: rgba(255, 255, 255, 0.09);
+  --segmented-thumb: #48484a;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #8e8e93;
+  --text-on-wallpaper: #f5f5f7;
+
+  --accent: #0a84ff;
+  --accent-hover: #2997ff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --notes-yellow: #ffd60a;
+  --notes-soft: rgba(255, 214, 10, 0.16);
 }

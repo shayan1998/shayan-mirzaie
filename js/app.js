@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Shayan Mirzaie — Portfolio Interactivity
-   Smooth animations · Dev.to cover images · Offline cache · Zero dependencies
+   ShayanOS — Interactive macOS Desktop Portfolio Engine
+   Window Manager · Draggable Windows · 7 Apps · Interactive Terminal · ⌘K
    ========================================================================== */
 
 (function () {
@@ -10,37 +10,12 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const ICONS = {
-    layers:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-    server:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>',
-    gauge:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
-    rocket:
-      '<svg class="icon arch-node-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
-    arrowRight:
-      '<svg class="icon icon-sm arch-node-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
-    graduation:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-    book:
-      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  };
-
-  /* ---------- Utilities ---------- */
   function escapeHtml(str = '') {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
-  }
-
-  function triggerFadeSwap(el) {
-    if (!el) return;
-    el.classList.remove('fade-swap');
-    void el.offsetWidth;
-    el.classList.add('fade-swap');
   }
 
   let toastTimer;
@@ -50,7 +25,7 @@
     el.textContent = msg;
     el.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2300);
   }
 
   async function copyEmail() {
@@ -63,475 +38,537 @@
     }
   }
 
-  /* ---------- Scroll Reveal Animations ---------- */
-  let revealObserver;
-  function initRevealObserver() {
-    if (!('IntersectionObserver' in window)) {
-      $$('.reveal').forEach((el) => el.classList.add('is-visible'));
-      return;
+  /* ---------- Live Menu Bar Clock ---------- */
+  function initClock() {
+    const el = $('#menubar-clock');
+    if (!el) return;
+    function update() {
+      const now = new Date();
+      const day = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      el.textContent = `${day} · ${time}`;
     }
-
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    observeReveals(document);
+    update();
+    setInterval(update, 15000);
   }
 
-  function observeReveals(root = document) {
-    if (!revealObserver) {
-      $$('.reveal', root).forEach((el) => el.classList.add('is-visible'));
-      return;
+  /* ---------- Appearance Toggle ---------- */
+  function initThemeToggle() {
+    const btn = $('#theme-toggle');
+    const meta = $('#theme-color-meta');
+    if (!btn) return;
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', isDark ? '#0b0e14' : '#eef1f5');
+      try {
+        localStorage.setItem('shayan_os_theme', isDark ? 'dark' : 'light');
+      } catch {}
     }
-    $$('.reveal', root).forEach((el, idx) => {
-      if (el.dataset.revealBound) return;
-      el.dataset.revealBound = '1';
-      el.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
-      revealObserver.observe(el);
+
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'dark' ? 'Dark Appearance' : 'Light Appearance');
     });
   }
 
-  /* ---------- Cursor Spotlight on Cards ---------- */
-  function bindSpotlights(root = document) {
-    $$('.card', root).forEach((card) => {
-      if (card.dataset.spotlightBound) return;
-      card.dataset.spotlightBound = '1';
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  /* ---------- macOS Window Manager ---------- */
+  let topZ = 20;
+  const defaultRects = {};
+
+  function recordDefaultRects() {
+    $$('.window').forEach((win) => {
+      defaultRects[win.dataset.app] = {
+        left: win.style.left,
+        top: win.style.top,
+        width: win.style.width,
+        height: win.style.height,
+      };
+    });
+  }
+
+  function updateMenubarTitle() {
+    const active = $('.window.is-active.is-open:not(.is-minimized)');
+    const label = $('#menubar-active-app');
+    if (label) label.textContent = active ? active.dataset.title || 'Finder' : 'ShayanOS';
+  }
+
+  function syncDockDots() {
+    $$('.dock-item[data-dock-app]').forEach((item) => {
+      const win = $(`#win-${item.dataset.dockApp}`);
+      const open = Boolean(win && win.classList.contains('is-open'));
+      item.classList.toggle('is-open', open);
+    });
+  }
+
+  function focusWindow(win) {
+    if (!win) return;
+    $$('.window').forEach((w) => w.classList.remove('is-active'));
+    topZ += 1;
+    win.style.zIndex = String(topZ);
+    win.classList.add('is-active');
+    updateMenubarTitle();
+  }
+
+  function openApp(appId) {
+    const win = $(`#win-${appId}`);
+    if (!win) return;
+
+    // On narrow mobile screens, keep one clean active app at a time
+    if (window.innerWidth <= 820) {
+      $$('.window').forEach((w) => {
+        if (w !== win) {
+          w.classList.remove('is-open', 'is-active', 'is-minimized');
+        }
+      });
+    }
+
+    win.classList.add('is-open');
+    win.classList.remove('is-minimized');
+    focusWindow(win);
+    syncDockDots();
+
+    if (appId === 'terminal') {
+      setTimeout(() => $('#terminal-input')?.focus(), 80);
+    }
+  }
+
+  function closeApp(appId) {
+    const win = $(`#win-${appId}`);
+    if (!win) return;
+    win.classList.remove('is-open', 'is-active', 'is-minimized', 'is-maximized');
+    syncDockDots();
+
+    // Focus next highest open window
+    const remaining = $$('.window.is-open:not(.is-minimized)').sort(
+      (a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0)
+    );
+    if (remaining[0]) focusWindow(remaining[0]);
+    else updateMenubarTitle();
+  }
+
+  function minimizeApp(appId) {
+    const win = $(`#win-${appId}`);
+    if (!win) return;
+    win.classList.add('is-minimized');
+    win.classList.remove('is-active');
+    const remaining = $$('.window.is-open:not(.is-minimized)').sort(
+      (a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0)
+    );
+    if (remaining[0]) focusWindow(remaining[0]);
+    else updateMenubarTitle();
+  }
+
+  function toggleMaximize(appId) {
+    const win = $(`#win-${appId}`);
+    if (!win) return;
+    win.classList.toggle('is-maximized');
+    focusWindow(win);
+  }
+
+  function resetLayout() {
+    $$('.window').forEach((win) => {
+      const app = win.dataset.app;
+      const rect = defaultRects[app];
+      if (rect) {
+        win.style.left = rect.left;
+        win.style.top = rect.top;
+        win.style.width = rect.width;
+        win.style.height = rect.height;
+      }
+      win.classList.remove('is-maximized', 'is-minimized', 'is-open', 'is-active');
+    });
+    openApp('about');
+    showToast('Desktop layout reset');
+  }
+
+  function initWindowDragging() {
+    let dragState = null;
+
+    $$('[data-drag-handle]').forEach((bar) => {
+      const win = bar.closest('.window');
+      if (!win) return;
+
+      bar.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button, input, a')) return;
+        toggleMaximize(win.dataset.app);
+      });
+
+      bar.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 820) return;
+        if (e.target.closest('button, input, a')) return;
+        if (win.classList.contains('is-maximized')) return;
+
+        focusWindow(win);
+        const layerRect = $('#windows-layer').getBoundingClientRect();
+        const winRect = win.getBoundingClientRect();
+        dragState = {
+          win,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: winRect.left - layerRect.left,
+          origTop: winRect.top - layerRect.top,
+          maxLeft: layerRect.width - 140,
+          maxTop: layerRect.height - 50,
+        };
+        win.classList.add('is-dragging');
+        bar.setPointerCapture(e.pointerId);
+      });
+
+      bar.addEventListener('pointermove', (e) => {
+        if (!dragState || dragState.win !== win) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        const nextLeft = Math.max(-win.offsetWidth + 140, Math.min(dragState.maxLeft, dragState.origLeft + dx));
+        const nextTop = Math.max(0, Math.min(dragState.maxTop, dragState.origTop + dy));
+        win.style.left = `${nextLeft}px`;
+        win.style.top = `${nextTop}px`;
+      });
+
+      const endDrag = () => {
+        if (!dragState || dragState.win !== win) return;
+        win.classList.remove('is-dragging');
+        dragState = null;
+      };
+
+      bar.addEventListener('pointerup', endDrag);
+      bar.addEventListener('pointercancel', endDrag);
+    });
+  }
+
+  function initWindowControls() {
+    recordDefaultRects();
+
+    $$('.window').forEach((win) => {
+      win.addEventListener('pointerdown', () => focusWindow(win));
+
+      $$('[data-win-action]', win).forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const action = btn.dataset.winAction;
+          const app = win.dataset.app;
+          if (action === 'close') closeApp(app);
+          else if (action === 'minimize') minimizeApp(app);
+          else if (action === 'maximize') toggleMaximize(app);
+        });
       });
     });
-  }
 
-  /* ---------- Dual-Lens Switcher (Silky Moving Toggle + Slow Crossfade) ---------- */
-  let currentLens = 'overview';
-  let lensSwapTimer = null;
-
-  function moveLensIndicator(activeBtn, animate = true) {
-    const indicator = $('#lens-indicator');
-    if (!indicator || !activeBtn) return;
-
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.width = `${activeBtn.offsetWidth}px`;
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
-  }
-
-  function setLens(lens) {
-    const copy = DATA.lensCopy[lens];
-    if (!copy || lens === currentLens) return;
-    currentLens = lens;
-
-    let activeBtn = null;
-    $$('.lens-btn').forEach((btn) => {
-      const active = btn.dataset.lens === lens;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-      if (active) activeBtn = btn;
+    $$('[data-open-app]').forEach((el) => {
+      el.addEventListener('click', () => openApp(el.dataset.openApp));
     });
 
-    moveLensIndicator(activeBtn, true);
+    $$('[data-dock-app]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const app = el.dataset.dockApp;
+        const win = $(`#win-${app}`);
+        if (win && win.classList.contains('is-open') && !win.classList.contains('is-minimized') && win.classList.contains('is-active') && window.innerWidth > 820) {
+          minimizeApp(app);
+        } else {
+          openApp(app);
+        }
+      });
+    });
 
-    const visualEl = $('#hero-visual');
-    if (visualEl) visualEl.dataset.mode = lens;
+    $('#btn-reset-layout')?.addEventListener('click', resetLayout);
+    initWindowDragging();
+    focusWindow($('#win-about'));
+    syncDockDots();
+  }
 
-    const headlineEl = $('#hero-headline');
-    const leadEl = $('#hero-lead');
-    const glanceEl = $('#hero-glance-body');
-    if (!headlineEl || !leadEl) return;
+  /* ---------- 1. ABOUT APP (Perspective Switcher) ---------- */
+  function renderLens(lens) {
+    const copy = DATA.lensCopy[lens];
+    if (!copy) return;
 
-    clearTimeout(lensSwapTimer);
-    headlineEl.classList.add('is-fading');
-    leadEl.classList.add('is-fading');
-    if (glanceEl) glanceEl.classList.add('is-fading');
+    $$('#lens-bar .segmented-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.lens === lens);
+    });
 
-    lensSwapTimer = setTimeout(() => {
-      headlineEl.textContent = copy.headline;
-      leadEl.textContent = copy.lead;
+    $('#hero-headline').textContent = copy.headline;
+    $('#hero-lead').textContent = copy.lead;
 
-      if (glanceEl && copy.glance) {
-        const g = copy.glance;
-        glanceEl.innerHTML = `
-          <div class="glance-head">
-            <span class="glance-title">
-              <span class="brand-dot" aria-hidden="true"></span>
-              <span>${escapeHtml(g.title)}</span>
-            </span>
-            <span class="tag tag-gold">${escapeHtml(g.badge)}</span>
-          </div>
-          <dl class="glance-list">
-            ${g.rows
+    const specEl = $('#hero-glance-body');
+    if (specEl && copy.glance) {
+      specEl.innerHTML = `
+        <dl>
+          ${copy.glance.rows
+            .map(
+              (r) => `
+            <div class="spec-row">
+              <dt>${escapeHtml(r.label)}</dt>
+              <dd>${escapeHtml(r.value)}</dd>
+            </div>`
+            )
+            .join('')}
+        </dl>
+      `;
+    }
+  }
+
+  function initAboutApp() {
+    renderLens('overview');
+    $$('#lens-bar .segmented-btn').forEach((btn) => {
+      btn.addEventListener('click', () => renderLens(btn.dataset.lens));
+    });
+  }
+
+  /* ---------- 2. SYSTEMS & TOOLS APP (Finder Split-View) ---------- */
+  function initSystemsApp() {
+    const sidebar = $('#systems-sidebar');
+    const pane = $('#systems-pane');
+    if (!sidebar || !pane) return;
+
+    let selectedId = DATA.archLayers[0].id;
+    let ariadneShell = 'plugin';
+    let storageTab = 'api';
+
+    function renderSidebar() {
+      sidebar.innerHTML = `
+        <div class="sidebar-group-title">SnappFood Architecture</div>
+        ${DATA.archLayers
+          .map(
+            (l) => `
+          <button type="button" class="sidebar-item ${selectedId === l.id ? 'is-active' : ''}" data-sys-id="${l.id}">
+            <span class="sidebar-item-title">${escapeHtml(l.title)}</span>
+            <span class="sidebar-item-sub">${escapeHtml(l.sub)}</span>
+          </button>`
+          )
+          .join('')}
+        <div class="sidebar-group-title">Developer &amp; AI Tools</div>
+        <button type="button" class="sidebar-item ${selectedId === 'ariadne' ? 'is-active' : ''}" data-sys-id="ariadne">
+          <span class="sidebar-item-title">Ariadne &amp; AI Tooling</span>
+          <span class="sidebar-item-sub">1 core · 3 shells</span>
+        </button>
+        <button type="button" class="sidebar-item ${selectedId === 'storage' ? 'is-active' : ''}" data-sys-id="storage">
+          <span class="sidebar-item-title">namespaced-storage</span>
+          <span class="sidebar-item-sub">Open Source · ESLint + CLI</span>
+        </button>
+      `;
+
+      $$('[data-sys-id]', sidebar).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedId = btn.dataset.sysId;
+          renderSidebar();
+          renderPane();
+        });
+      });
+    }
+
+    function renderPane() {
+      if (selectedId === 'ariadne') {
+        const current = DATA.ariadneShells[ariadneShell];
+        pane.innerHTML = `
+          <div class="pane-kicker">Internal AI Tooling · SnappFood</div>
+          <h3 class="pane-title">Ariadne — Product Docs to Jira</h3>
+          <p class="pane-desc">
+            Built Ariadne to turn product docs into ready-to-work Jira tickets (one core, three ways to use it), contributed plugins and skills to our internal coding agent, and wrote a Sentry plugin for Claude Code.
+          </p>
+          <div class="segmented" id="sys-ariadne-tabs">
+            ${Object.entries(DATA.ariadneShells)
               .map(
-                (r) => `
-              <div class="glance-row">
-                <dt>${escapeHtml(r.label)}</dt>
-                <dd>${escapeHtml(r.value)}</dd>
-              </div>`
+                ([k, v]) => `
+              <button type="button" class="segmented-btn ${k === ariadneShell ? 'is-active' : ''}" data-shell="${k}">
+                ${escapeHtml(v.label)}
+              </button>`
               )
               .join('')}
-          </dl>
-          <div class="pill-row glance-pills">
-            ${g.pills.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join('')}
           </div>
+          <div class="flow-pipeline">
+            ${current.pipeline
+              .map(
+                (step, idx) =>
+                  `<span class="flow-step ${idx === 1 ? 'is-core' : ''}">${escapeHtml(step)}</span>${
+                    idx < current.pipeline.length - 1 ? '<span class="flow-arrow">→</span>' : ''
+                  }`
+              )
+              .join('')}
+          </div>
+          <p class="pane-desc">${escapeHtml(current.summary)}</p>
         `;
+        $$('#sys-ariadne-tabs .segmented-btn', pane).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            ariadneShell = btn.dataset.shell;
+            renderPane();
+          });
+        });
+        return;
       }
 
-      requestAnimationFrame(() => {
-        headlineEl.classList.remove('is-fading');
-        leadEl.classList.remove('is-fading');
-        if (glanceEl) glanceEl.classList.remove('is-fading');
-      });
-    }, 210);
-  }
-
-  /* ---------- Subtle 3D Tilt & Node Inspector on Hero Visual ---------- */
-  function initHeroVisualParallax() {
-    const visual = $('#hero-visual');
-    const stage = $('#orbit-stage');
-    const caption = $('#orbit-caption');
-    const captionText = $('#orbit-caption-text');
-    if (!visual || !stage) return;
-
-    const defaultCaption = 'Hover a node to inspect the system';
-
-    visual.addEventListener('pointermove', (e) => {
-      const rect = visual.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const dx = (nx * 14).toFixed(1);
-      const dy = (ny * 14).toFixed(1);
-      const rx = (-ny * 7).toFixed(1);
-      const ry = (nx * 7).toFixed(1);
-      stage.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
-    });
-
-    visual.addEventListener('pointerleave', () => {
-      stage.style.transform = 'translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)';
-      if (caption && captionText) {
-        caption.classList.remove('is-active');
-        captionText.textContent = defaultCaption;
+      if (selectedId === 'storage') {
+        const current = DATA.storageTabs[storageTab];
+        pane.innerHTML = `
+          <div class="pane-kicker">Open Source · Used at SnappFood</div>
+          <h3 class="pane-title">namespaced-storage</h3>
+          <p class="pane-desc">
+            A type-safe, SSR-safe browser storage wrapper with an ESLint rule to enforce ownership and a CLI to audit every namespace across squads.
+          </p>
+          <div class="segmented" id="sys-storage-tabs">
+            ${Object.entries(DATA.storageTabs)
+              .map(
+                ([k, v]) => `
+              <button type="button" class="segmented-btn ${k === storageTab ? 'is-active' : ''}" data-st="${k}">
+                ${escapeHtml(v.label)}
+              </button>`
+              )
+              .join('')}
+          </div>
+          <pre class="code-block"><code>${escapeHtml(current.code)}</code></pre>
+        `;
+        $$('#sys-storage-tabs .segmented-btn', pane).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            storageTab = btn.dataset.st;
+            renderPane();
+          });
+        });
+        return;
       }
-    });
 
-    $$('.constellation-node', visual).forEach((node) => {
-      node.addEventListener('pointerenter', () => {
-        if (!caption || !captionText) return;
-        captionText.textContent = node.dataset.nodeInfo || defaultCaption;
-        caption.classList.add('is-active');
-      });
-      node.addEventListener('pointerleave', () => {
-        if (!caption || !captionText) return;
-        caption.classList.remove('is-active');
-        captionText.textContent = defaultCaption;
-      });
-    });
-  }
-
-  /* ---------- Reusable Smooth Sliding & Crossfade Helpers ---------- */
-  const crossfadeTimers = new WeakMap();
-
-  function crossfadeSwap(el, updateFn) {
-    if (!el) return;
-    el.classList.add('smooth-panel');
-    clearTimeout(crossfadeTimers.get(el));
-    el.classList.add('is-fading');
-    const timer = setTimeout(() => {
-      updateFn();
-      requestAnimationFrame(() => el.classList.remove('is-fading'));
-    }, 185);
-    crossfadeTimers.set(el, timer);
-  }
-
-  function moveHorizontalPill(container, indicator, activeBtn, animate = true) {
-    if (!container || !indicator || !activeBtn) return;
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.width = `${activeBtn.offsetWidth}px`;
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
-  }
-
-  function moveVerticalPill(container, indicator, activeBtn, animate = true) {
-    if (!container || !indicator || !activeBtn) return;
-    indicator.classList.toggle('is-animated', animate);
-    indicator.style.height = `${activeBtn.offsetHeight}px`;
-    indicator.style.transform = `translate3d(0, ${activeBtn.offsetTop}px, 0)`;
-    indicator.classList.add('is-ready');
-  }
-
-  /* ---------- Interactive Architecture Explorer ---------- */
-  function initArchitectureExplorer() {
-    const stackEl = $('#arch-stack');
-    const detailEl = $('#arch-detail');
-    if (!stackEl || !detailEl) return;
-
-    let activeId = DATA.archLayers[0].id;
-    detailEl.classList.add('smooth-panel');
-
-    stackEl.innerHTML =
-      `<span class="arch-indicator" id="arch-indicator" aria-hidden="true"></span>` +
-      DATA.archLayers
-        .map(
-          (layer) => `
-          <button type="button" class="arch-node ${layer.id === activeId ? 'is-active' : ''}" data-arch="${layer.id}">
-            <div class="arch-node-left">
-              ${ICONS[layer.icon] || ICONS.layers}
-              <div>
-                <span class="arch-node-title">${escapeHtml(layer.title)}</span>
-                <span class="arch-node-sub">${escapeHtml(layer.sub)}</span>
-              </div>
-            </div>
-            ${ICONS.arrowRight}
-          </button>`
-        )
-        .join('');
-
-    const indicator = $('#arch-indicator', stackEl);
-
-    function renderDetail() {
-      const active = DATA.archLayers.find((l) => l.id === activeId) || DATA.archLayers[0];
-      detailEl.innerHTML = `
-        <div>
-          <span class="tag tag-gold">${escapeHtml(active.badge)}</span>
-          <h4>${escapeHtml(active.detailTitle)}</h4>
-          <p>${escapeHtml(active.detailDesc)}</p>
-        </div>
-        <ul class="arch-bullets">
-          ${active.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+      const layer = DATA.archLayers.find((l) => l.id === selectedId) || DATA.archLayers[0];
+      pane.innerHTML = `
+        <div class="pane-kicker">${escapeHtml(layer.badge)}</div>
+        <h3 class="pane-title">${escapeHtml(layer.detailTitle)}</h3>
+        <p class="pane-desc">${escapeHtml(layer.detailDesc)}</p>
+        <ul class="pane-bullets">
+          ${layer.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
         </ul>
       `;
     }
 
-    renderDetail();
-    requestAnimationFrame(() => moveVerticalPill(stackEl, indicator, $('.arch-node.is-active', stackEl), false));
-    window.addEventListener('resize', () => moveVerticalPill(stackEl, indicator, $('.arch-node.is-active', stackEl), false));
-
-    $$('.arch-node', stackEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (activeId === btn.dataset.arch) return;
-        activeId = btn.dataset.arch;
-        $$('.arch-node', stackEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveVerticalPill(stackEl, indicator, btn, true);
-        crossfadeSwap(detailEl, renderDetail);
-      });
-    });
+    renderSidebar();
+    renderPane();
   }
 
-  /* ---------- Interactive Ariadne Explorer ---------- */
-  function initAriadneExplorer() {
-    const tabsEl = $('#ariadne-tabs');
-    const boxEl = $('#ariadne-box');
-    if (!tabsEl || !boxEl) return;
+  /* ---------- 3. EXPERIENCE & EDUCATION APP ---------- */
+  function initExperienceApp() {
+    const content = $('#exp-content');
+    if (!content) return;
 
-    let activeKey = 'plugin';
-    boxEl.classList.add('smooth-panel');
+    let activeTab = 'jobs';
 
-    tabsEl.innerHTML =
-      `<span class="tab-indicator" aria-hidden="true"></span>` +
-      Object.entries(DATA.ariadneShells)
+    function render() {
+      $$('#exp-tabs .segmented-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.expTab === activeTab);
+      });
+
+      if (activeTab === 'education') {
+        content.innerHTML = `
+          <div class="edu-grid">
+            ${DATA.education
+              .map(
+                (edu) => `
+              <article class="edu-card">
+                <div>
+                  <div class="edu-level">${escapeHtml(edu.level)}</div>
+                  <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
+                  <p class="edu-school">${escapeHtml(edu.school)}</p>
+                </div>
+                <div class="edu-meta">${escapeHtml(edu.period)} · Computer Science &amp; Engineering</div>
+              </article>`
+              )
+              .join('')}
+          </div>
+        `;
+        return;
+      }
+
+      content.innerHTML = DATA.jobs
         .map(
-          ([key, item]) => `
-          <button type="button" class="shell-tab ${key === activeKey ? 'is-active' : ''}" data-shell="${key}">
-            ${escapeHtml(item.label)}
+          (job) => `
+          <article class="job-row">
+            <div>
+              <div class="job-period">${escapeHtml(job.period)}</div>
+              <div class="job-company">${escapeHtml(job.company)}</div>
+              <div class="job-scale">${escapeHtml(job.scale)}</div>
+            </div>
+            <div>
+              <h3 class="job-role">${escapeHtml(job.role)}</h3>
+              <p class="job-summary">${escapeHtml(job.summary)}</p>
+              ${
+                job.highlights.length
+                  ? `<ul class="job-highlights">${job.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
+                  : ''
+              }
+              <div class="meta-tags">
+                ${job.tags.map((t) => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+
+    $$('#exp-tabs .segmented-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.expTab;
+        render();
+      });
+    });
+
+    render();
+  }
+
+  /* ---------- 4. NOTES APP (Apple Notes 2-Pane) ---------- */
+  function initNotesApp() {
+    const listEl = $('#notes-list');
+    const readerEl = $('#notes-reader');
+    if (!listEl || !readerEl) return;
+
+    let filter = 'all';
+    let selectedIndex = 0;
+
+    function getFiltered() {
+      return filter === 'all' ? DATA.thoughts : DATA.thoughts.filter((t) => t.category === filter);
+    }
+
+    function render() {
+      const items = getFiltered();
+      if (selectedIndex >= items.length) selectedIndex = 0;
+
+      listEl.innerHTML = items
+        .map(
+          (t, i) => `
+          <button type="button" class="note-list-item ${i === selectedIndex ? 'is-active' : ''}" data-note-idx="${i}">
+            <div class="note-list-title">${escapeHtml(t.quote)}</div>
+            <div class="note-list-meta">${escapeHtml(t.label)} · ${escapeHtml(t.context)}</div>
           </button>`
         )
         .join('');
 
-    const indicator = $('.tab-indicator', tabsEl);
+      $$('[data-note-idx]', listEl).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedIndex = Number(btn.dataset.noteIdx);
+          render();
+        });
+      });
 
-    function renderBox() {
-      const current = DATA.ariadneShells[activeKey];
-      boxEl.innerHTML = `
-        <div class="flow-pipeline" aria-label="Ariadne workflow">
-          ${current.pipeline
-            .map(
-              (step, idx) =>
-                `<span class="flow-step ${idx === 1 ? 'is-core' : ''}">${escapeHtml(step)}</span>${
-                  idx < current.pipeline.length - 1 ? '<span class="flow-arrow">→</span>' : ''
-                }`
-            )
-            .join('')}
-        </div>
-        <p class="card-desc">${escapeHtml(current.summary)}</p>
-      `;
+      const current = items[selectedIndex];
+      if (current) {
+        readerEl.innerHTML = `
+          <div class="note-reader-cat">${escapeHtml(current.label)}</div>
+          <h3 class="note-reader-quote">“${escapeHtml(current.quote)}”</h3>
+          <p class="note-reader-body">${escapeHtml(current.body)}</p>
+          <div class="note-reader-source">${escapeHtml(current.context)}</div>
+        `;
+      }
     }
 
-    renderBox();
-    requestAnimationFrame(() => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-    window.addEventListener('resize', () => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-
-    $$('.shell-tab', tabsEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (activeKey === btn.dataset.shell) return;
-        activeKey = btn.dataset.shell;
-        $$('.shell-tab', tabsEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveHorizontalPill(tabsEl, indicator, btn, true);
-        crossfadeSwap(boxEl, renderBox);
-      });
-    });
-  }
-
-  /* ---------- Interactive namespaced-storage Tabs ---------- */
-  function initStorageTabs() {
-    const tabsEl = $('#storage-tabs');
-    const codeEl = $('#storage-code');
-    if (!tabsEl || !codeEl) return;
-
-    let activeKey = 'api';
-    codeEl.classList.add('smooth-panel');
-
-    tabsEl.innerHTML =
-      `<span class="tab-indicator" aria-hidden="true"></span>` +
-      Object.entries(DATA.storageTabs)
-        .map(
-          ([key, item]) => `
-          <button type="button" class="shell-tab ${key === activeKey ? 'is-active' : ''}" data-storage="${key}">
-            ${escapeHtml(item.label)}
-          </button>`
-        )
-        .join('');
-
-    const indicator = $('.tab-indicator', tabsEl);
-
-    function renderCode() {
-      codeEl.textContent = DATA.storageTabs[activeKey].code;
-    }
-
-    renderCode();
-    requestAnimationFrame(() => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-    window.addEventListener('resize', () => moveHorizontalPill(tabsEl, indicator, $('.shell-tab.is-active', tabsEl), false));
-
-    $$('.shell-tab', tabsEl).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (activeKey === btn.dataset.storage) return;
-        activeKey = btn.dataset.storage;
-        $$('.shell-tab', tabsEl).forEach((b) => b.classList.toggle('is-active', b === btn));
-        moveHorizontalPill(tabsEl, indicator, btn, true);
-        crossfadeSwap(codeEl, renderCode);
-      });
-    });
-  }
-
-  /* ---------- Jobs Renderer ---------- */
-  function renderJobs() {
-    const container = $('#jobs-list');
-    if (!container) return;
-
-    container.innerHTML = DATA.jobs
-      .map(
-        (job) => `
-        <article class="card job-card reveal">
-          <div>
-            <div class="job-period">${escapeHtml(job.period)}</div>
-            <div class="job-company">${escapeHtml(job.company)}</div>
-            <div class="job-scale">${escapeHtml(job.scale)}</div>
-          </div>
-          <div>
-            <h3 class="job-role">${escapeHtml(job.role)}</h3>
-            <p class="job-summary">${escapeHtml(job.summary)}</p>
-            ${
-              job.highlights.length
-                ? `<ul class="job-highlights">
-                    ${job.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-                   </ul>`
-                : ''
-            }
-            <div class="pill-row">
-              ${job.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-            </div>
-          </div>
-        </article>`
-      )
-      .join('');
-
-    bindSpotlights(container);
-    observeReveals(container);
-  }
-
-  /* ---------- Dedicated Education Renderer (2 Degrees) ---------- */
-  function renderEducation() {
-    const container = $('#education-grid');
-    if (!container || !DATA.education) return;
-
-    container.innerHTML = DATA.education
-      .map(
-        (edu, idx) => `
-        <article class="card edu-card reveal">
-          <div>
-            <div class="edu-top">
-              <span class="icon-box ${idx === 1 ? 'icon-box-sage' : ''}">${ICONS.graduation}</span>
-              <span class="tag ${idx === 0 ? 'tag-gold' : 'tag-sage'}">${escapeHtml(edu.level)}</span>
-            </div>
-            <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
-            <p class="edu-school">${escapeHtml(edu.school)}</p>
-          </div>
-          <div class="edu-meta">
-            <span>${escapeHtml(edu.period)}</span>
-            <span>Computer Science &amp; Engineering</span>
-          </div>
-        </article>`
-      )
-      .join('');
-
-    bindSpotlights(container);
-    observeReveals(container);
-  }
-
-  /* ---------- Thoughts Renderer & Filter ---------- */
-  let thoughtFilter = 'all';
-
-  function renderThoughts(animate = false) {
-    const container = $('#thoughts-grid');
-    if (!container) return;
-
-    const list =
-      thoughtFilter === 'all'
-        ? DATA.thoughts
-        : DATA.thoughts.filter((t) => t.category === thoughtFilter);
-
-    const tagClass = (cat) =>
-      cat === 'ai' ? 'tag-gold' : cat === 'leadership' ? 'tag-sage' : 'tag-rose';
-
-    container.innerHTML = list
-      .map(
-        (t) => `
-        <article class="card thought-card ${animate ? 'fade-swap' : 'reveal'}">
-          <div>
-            <span class="tag ${tagClass(t.category)}" style="margin-bottom: 16px;">${escapeHtml(t.label)}</span>
-            <h3 class="thought-quote">“${escapeHtml(t.quote)}”</h3>
-            <p class="thought-body">${escapeHtml(t.body)}</p>
-          </div>
-          <div class="thought-footer">
-            <span>${escapeHtml(t.context)}</span>
-          </div>
-        </article>`
-      )
-      .join('');
-
-    bindSpotlights(container);
-    if (!animate) observeReveals(container);
-  }
-
-  function initThoughtFilters() {
     $$('[data-thought-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        thoughtFilter = btn.dataset.thoughtFilter;
+        filter = btn.dataset.thoughtFilter;
+        selectedIndex = 0;
         $$('[data-thought-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderThoughts(true);
+        render();
       });
     });
+
+    render();
   }
 
-  /* ---------- Auto-Updating Articles with Cover Images & Offline Cache ---------- */
+  /* ---------- 5. SAFARI APP (Writing & Dev.to Sync) ---------- */
   const CACHE_KEY = 'shayan_devto_articles_v3';
   const EXCLUDED = (DATA.excludedArticles || []).map((s) => s.toLowerCase());
   const isExcludedArticle = (url = '') => EXCLUDED.some((pattern) => url.toLowerCase().includes(pattern));
@@ -564,7 +601,7 @@
     return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   }
 
-  function renderArticles(animate = false) {
+  function renderArticles() {
     const container = $('#articles-grid');
     if (!container) return;
 
@@ -572,7 +609,7 @@
       articleFilter === 'all' ? articles : articles.filter((a) => a.category === articleFilter);
 
     if (!list.length) {
-      container.innerHTML = `<div class="card"><p class="card-desc">No articles in this topic yet — explore the full archive on <a href="${DATA.profile.links.devto}" target="_blank" rel="noopener" style="color: var(--accent-primary);">Dev.to</a>.</p></div>`;
+      container.innerHTML = `<p style="font-size:0.86rem;color:var(--text-secondary);">No posts in this topic yet — view all on <a href="${DATA.profile.links.devto}" target="_blank" rel="noopener" class="mac-link">Dev.to ↗</a></p>`;
       return;
     }
 
@@ -580,59 +617,34 @@
       .slice(0, 6)
       .map(
         (a) => `
-        <a class="card article-card ${animate ? 'fade-swap' : 'reveal'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
+        <a class="article-card" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
           <div class="article-cover-wrap">
             ${
               a.coverImage
                 ? `<img class="article-cover" src="${escapeHtml(a.coverImage)}" alt="${escapeHtml(a.title)}" loading="lazy" decoding="async" />`
-                : `<div class="article-cover-fallback">${ICONS.book}<span>${escapeHtml(a.category || 'Article')}</span></div>`
+                : `<div class="article-cover-fallback">${escapeHtml(a.category || 'Article')}</div>`
             }
           </div>
           <div class="article-body">
-            <div>
-              <div class="article-meta">
-                <span>${escapeHtml(a.publishedAt)}</span>
-                <span>·</span>
-                <span>${escapeHtml(a.readingTime)} min read</span>
-                ${a.reactions ? `<span>·</span><span>♥ ${escapeHtml(a.reactions)}</span>` : ''}
-              </div>
-              <h3 class="article-title">${escapeHtml(a.title)}</h3>
-              <p class="article-desc">${escapeHtml(a.description || '')}</p>
-            </div>
-            <div class="article-bottom">
-              <div class="pill-row">
-                ${(a.tags || [])
-                  .slice(0, 2)
-                  .map((t) => `<span class="tag">#${escapeHtml(t)}</span>`)
-                  .join('')}
-              </div>
-              <span class="article-read">Read →</span>
-            </div>
+            <div class="article-meta">${escapeHtml(a.publishedAt)} · ${escapeHtml(a.readingTime)} min read</div>
+            <h3 class="article-title">${escapeHtml(a.title)}</h3>
+            <p class="article-desc">${escapeHtml(a.description || '')}</p>
+            <span class="article-read">Read on Dev.to ›</span>
           </div>
         </a>`
       )
       .join('');
 
-    // Graceful offline fallback if a cover image fails to load
     $$('.article-cover', container).forEach((img) => {
       img.addEventListener('error', () => {
-        const wrap = img.parentElement;
-        if (wrap) {
-          wrap.innerHTML = `<div class="article-cover-fallback">${ICONS.book}<span>Dev.to Article</span></div>`;
-        }
+        if (img.parentElement) img.parentElement.innerHTML = `<div class="article-cover-fallback">Article</div>`;
       });
     });
-
-    bindSpotlights(container);
-    if (!animate) observeReveals(container);
   }
 
   async function syncDevtoArticles() {
     const badge = $('#articles-sync-status');
-    const url = `https://dev.to/api/articles?username=${encodeURIComponent(
-      DATA.profile.devtoUsername
-    )}&per_page=12`;
-
+    const url = `https://dev.to/api/articles?username=${encodeURIComponent(DATA.profile.devtoUsername)}&per_page=12`;
     try {
       const res = await fetch(url, { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error('Dev.to request failed');
@@ -649,7 +661,6 @@
             coverImage: item.cover_image || item.social_image || '',
             publishedAt: formatDate(item.published_at),
             readingTime: item.reading_time_minutes || 5,
-            reactions: item.public_reactions_count || 0,
             tags: Array.isArray(item.tag_list) ? item.tag_list : [],
           };
           mapped.category = inferCategory(mapped);
@@ -658,50 +669,152 @@
 
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(articles));
-      } catch {
-        // Ignore storage quota errors
-      }
+      } catch {}
 
-      renderArticles(true);
-      if (badge) badge.textContent = `Synced from Dev.to · ${articles.length} posts`;
+      renderArticles();
+      if (badge) badge.textContent = `${articles.length} synced`;
     } catch {
-      if (badge) badge.textContent = 'Offline / Cached archive ready';
+      if (badge) badge.textContent = 'Cached';
     }
   }
 
-  function initArticleFilters() {
+  function initSafariApp() {
+    renderArticles();
+    syncDevtoArticles();
     $$('[data-article-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         articleFilter = btn.dataset.articleFilter;
         $$('[data-article-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderArticles(true);
+        renderArticles();
       });
     });
   }
 
-  /* ---------- Command Palette (⌘K) ---------- */
-  function initCommandPalette() {
+  /* ---------- 6. INTERACTIVE TERMINAL APP ---------- */
+  function initTerminalApp() {
+    const output = $('#terminal-output');
+    const form = $('#terminal-form');
+    const input = $('#terminal-input');
+    const body = $('#terminal-body');
+    if (!output || !form || !input) return;
+
+    const history = [];
+    let historyIdx = -1;
+
+    function print(text, cls = '') {
+      const div = document.createElement('div');
+      div.className = `term-line ${cls}`.trim();
+      div.textContent = text;
+      output.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    print('Last login: today on ttys001 — ShayanOS 1.0', 'term-muted');
+    print('Type "help" to list commands, or click a shortcut below.', 'term-blue');
+
+    function runCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      history.unshift(cmd);
+      historyIdx = -1;
+
+      print(`shayan@macbook ~ % ${cmd}`, 'term-cmd');
+      const lower = cmd.toLowerCase();
+
+      if (lower === 'help') {
+        print(
+          [
+            'Available commands:',
+            '  whoami                         Quick intro & current role',
+            '  ls apps                        List installed desktop apps',
+            '  open <app>                     Open about | systems | experience | notes | safari | contact',
+            '  npx namespaced-storage audit   Run storage namespace audit',
+            '  cat ariadne.md                 Inspect Ariadne AI tooling',
+            '  email                          Copy email address to clipboard',
+            '  theme                          Toggle Light / Dark appearance',
+            '  clear                          Clear terminal buffer',
+          ].join('\n')
+        );
+      } else if (lower === 'whoami') {
+        print('Shayan Mirzaie — Frontend Lead at SnappFood (20M+ MAU, 500K+ daily orders).\n7+ years building fast React/Next.js products, leading 6 engineers, and shipping practical AI dev tools.');
+      } else if (lower === 'ls' || lower === 'ls apps') {
+        print('About.app    Systems.app    Experience.app    Notes.app    Safari.app    Terminal.app    Contact.app');
+      } else if (lower.startsWith('open ')) {
+        const target = lower.replace('open ', '').replace('.app', '').trim();
+        const valid = ['about', 'systems', 'experience', 'notes', 'safari', 'terminal', 'contact'];
+        if (valid.includes(target)) {
+          openApp(target);
+          print(`Opening ${target}...`, 'term-blue');
+        } else {
+          print(`open: app "${target}" not found. Try: ${valid.join(', ')}`, 'term-muted');
+        }
+      } else if (lower.includes('namespaced-storage')) {
+        print(DATA.storageTabs.cli.code);
+      } else if (lower === 'cat ariadne.md') {
+        print('# Ariadne\nOne core analysis engine, three surfaces:\n  1. Agent Plugin  → BRD/PRD inside Claude Code → Jira Tree\n  2. Typed AI SDK  → Internal scripts & planning workflows\n  3. Web UI        → PM review workspace with 1-click Jira sync');
+      } else if (lower === 'email') {
+        copyEmail();
+        print(`Copied ${DATA.profile.email} to clipboard.`, 'term-blue');
+      } else if (lower === 'theme') {
+        $('#theme-toggle')?.click();
+        print('Switched system appearance.', 'term-blue');
+      } else if (lower === 'clear') {
+        output.innerHTML = '';
+      } else {
+        print(`zsh: command not found: ${cmd}. Type "help" for available commands.`, 'term-muted');
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runCommand(input.value);
+      input.value = '';
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && history.length) {
+        e.preventDefault();
+        historyIdx = Math.min(historyIdx + 1, history.length - 1);
+        input.value = history[historyIdx];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        historyIdx = Math.max(historyIdx - 1, -1);
+        input.value = historyIdx === -1 ? '' : history[historyIdx];
+      }
+    });
+
+    body.addEventListener('click', () => input.focus());
+
+    $$('[data-term-cmd]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        runCommand(chip.dataset.termCmd);
+        input.focus();
+      });
+    });
+  }
+
+  /* ---------- SPOTLIGHT (⌘K) ---------- */
+  function initSpotlight() {
     const backdrop = $('#cmd-backdrop');
     const input = $('#cmd-input');
     const listEl = $('#cmd-list');
-    const openBtn = $('#cmd-open');
     if (!backdrop || !input || !listEl) return;
 
     const actions = [
-      { label: 'Jump to Systems & Architecture', hint: '#work', run: () => location.assign('#work') },
-      { label: 'Jump to Experience', hint: '#jobs', run: () => location.assign('#jobs') },
-      { label: 'Jump to Education', hint: '#education', run: () => location.assign('#education') },
-      { label: 'Jump to Thoughts', hint: '#thoughts', run: () => location.assign('#thoughts') },
-      { label: 'Jump to Articles', hint: '#articles', run: () => location.assign('#articles') },
-      { label: 'Jump to Connect', hint: '#connect', run: () => location.assign('#connect') },
-      { label: 'Lens → Engineering Lead', hint: 'Hero', run: () => { setLens('lead'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      { label: 'Lens → Hands-on Architect', hint: 'Hero', run: () => { setLens('architect'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      { label: 'Lens → Overview', hint: 'Hero', run: () => { setLens('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      { label: 'Open About Shayan', hint: 'App', run: () => openApp('about') },
+      { label: 'Open Systems & AI Tools', hint: 'App', run: () => openApp('systems') },
+      { label: 'Open Experience & Education', hint: 'App', run: () => openApp('experience') },
+      { label: 'Open Notes', hint: 'App', run: () => openApp('notes') },
+      { label: 'Open Safari (Writing & Dev.to)', hint: 'App', run: () => openApp('safari') },
+      { label: 'Open Interactive Terminal', hint: 'App', run: () => openApp('terminal') },
+      { label: 'Open Contact', hint: 'App', run: () => openApp('contact') },
+      { label: 'Perspective → Engineering Lead', hint: 'About', run: () => { openApp('about'); renderLens('lead'); } },
+      { label: 'Perspective → Hands-on Architect', hint: 'About', run: () => { openApp('about'); renderLens('architect'); } },
+      { label: 'Toggle Light / Dark Appearance', hint: 'System', run: () => $('#theme-toggle')?.click() },
+      { label: 'Reset Desktop Layout', hint: 'Window', run: () => resetLayout() },
       { label: 'Copy Email', hint: DATA.profile.email, run: () => copyEmail() },
       { label: 'Open GitHub', hint: 'github.com/shayan1998', run: () => window.open(DATA.profile.links.github, '_blank', 'noopener') },
       { label: 'Open LinkedIn', hint: 'linkedin.com', run: () => window.open(DATA.profile.links.linkedin, '_blank', 'noopener') },
-      { label: 'Open Dev.to', hint: 'dev.to/leopold2', run: () => window.open(DATA.profile.links.devto, '_blank', 'noopener') },
-      { label: 'Open Medium', hint: 'medium.com', run: () => window.open(DATA.profile.links.medium, '_blank', 'noopener') },
     ];
 
     let filtered = [...actions];
@@ -740,7 +853,8 @@
       backdrop.classList.remove('is-open');
     }
 
-    if (openBtn) openBtn.addEventListener('click', open);
+    $('#cmd-open')?.addEventListener('click', open);
+    $('#dock-spotlight')?.addEventListener('click', open);
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) close();
     });
@@ -779,27 +893,7 @@
     });
   }
 
-  /* ---------- Scroll-Spy Active Nav ---------- */
-  function initScrollSpy() {
-    const links = $$('.nav-links a[href^="#"]');
-    const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-    if (!sections.length || !('IntersectionObserver' in window)) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = `#${entry.target.id}`;
-          links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-
-    sections.forEach((sec) => io.observe(sec));
-  }
-
-  /* ---------- Offline Service Worker Registration ---------- */
+  /* ---------- Service Worker ---------- */
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -808,29 +902,18 @@
 
   /* ---------- Boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    initRevealObserver();
-    bindSpotlights();
-    $$('.lens-btn').forEach((btn) => btn.addEventListener('click', () => setLens(btn.dataset.lens)));
-    requestAnimationFrame(() => moveLensIndicator($('.lens-btn.is-active'), false));
-    window.addEventListener('resize', () => moveLensIndicator($('.lens-btn.is-active'), false));
-    $$('[data-copy-email]').forEach((btn) => btn.addEventListener('click', copyEmail));
-
-    initHeroVisualParallax();
-    initArchitectureExplorer();
-    initAriadneExplorer();
-    initStorageTabs();
-    renderJobs();
-    renderEducation();
-    initThoughtFilters();
-    renderThoughts();
-    initArticleFilters();
-    renderArticles();
-    syncDevtoArticles();
-    initCommandPalette();
-    initScrollSpy();
+    initClock();
+    initThemeToggle();
+    initWindowControls();
+    initAboutApp();
+    initSystemsApp();
+    initExperienceApp();
+    initNotesApp();
+    initSafariApp();
+    initTerminalApp();
+    initSpotlight();
     registerServiceWorker();
 
-    const yearEl = $('#year');
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    $$('[data-copy-email]').forEach((btn) => btn.addEventListener('click', copyEmail));
   });
 })();
