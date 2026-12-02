@@ -1,70 +1,55 @@
 /* ==========================================================================
-   Design Tokens — Obsidian & Refined Emerald Green (Test Palette)
-   High-craft botanical emerald + subtle teal & warm sand secondary accents.
+   Design Tokens — Swiss Editorial / Print Broadsheet (Vignelli & Monocle)
+   Warm archival paper, deep letterpress ink, disciplined Swiss vermilion.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Deep Obsidian Charcoal Surfaces (whisper-subtle green-neutral undertone) */
-  --bg-canvas: #090b0a;
-  --bg-elevated: #101311;
-  --bg-surface: rgba(20, 24, 22, 0.74);
-  --bg-surface-hover: rgba(27, 33, 30, 0.9);
-  --bg-surface-solid: #141816;
-  --bg-code: #0c0f0e;
+  /* Uncoated Archival Stock */
+  --paper: #f6f3ec;
+  --paper-alt: #ede9df;
+  --paper-card: #fbf9f4;
+  --paper-code: #181716;
 
-  /* Crisp Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.075);
-  --border-default: rgba(255, 255, 255, 0.125);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Letterpress Ink & Rules */
+  --ink: #121211;
+  --ink-secondary: #524f49;
+  --ink-muted: #7c7870;
+  --ink-inverse: #f6f3ec;
 
-  /* Typography Colors */
-  --text-primary: #f3f5f4;
-  --text-secondary: #9ca7a1;
-  --text-muted: #6c7771;
-  --text-inverse: #06120d;
+  --rule: rgba(18, 18, 17, 0.16);
+  --rule-strong: #121211;
 
-  /* Primary Accent: Refined Emerald Green */
-  --accent-primary: #34d399;
-  --accent-primary-soft: rgba(52, 211, 153, 0.12);
-  --accent-primary-border: rgba(52, 211, 153, 0.34);
+  /* Swiss Vermilion Accent */
+  --vermilion: #c8231c;
+  --vermilion-hover: #a71c16;
 
-  /* Distinct Badge & Secondary Accents (Avoids "too much green") */
-  --accent-amber: #e5b869;
-  --accent-amber-soft: rgba(229, 184, 105, 0.11);
-  --accent-amber-border: rgba(229, 184, 105, 0.28);
-
-  --accent-sage: #c4b5fd;
-  --accent-sage-soft: rgba(196, 181, 253, 0.11);
-  --accent-sage-border: rgba(196, 181, 253, 0.28);
-
-  --accent-rose: #f0a899;
-  --accent-rose-soft: rgba(240, 168, 153, 0.11);
-  --accent-rose-border: rgba(240, 168, 153, 0.28);
-
-  --glow-warm: rgba(52, 211, 153, 0.13);
-  --glow-soft: rgba(45, 212, 191, 0.08);
-  --spotlight-color: rgba(52, 211, 153, 0.09);
-
-  /* Offline-First System Fonts (0ms load) */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  /* Editorial Typography */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-
   /* Layout */
-  --container-max: 1040px;
-  --nav-height: 68px;
+  --sheet-max: 1160px;
+}
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 180ms var(--ease-out);
-  --transition-med: 320ms var(--ease-out);
-  --transition-slow: 600ms var(--ease-out);
+[data-theme='night'] {
+  color-scheme: dark;
+
+  --paper: #121110;
+  --paper-alt: #1a1917;
+  --paper-card: #161514;
+  --paper-code: #0b0a09;
+
+  --ink: #f2ede4;
+  --ink-secondary: #b4aea3;
+  --ink-muted: #847e74;
+  --ink-inverse: #121110;
+
+  --rule: rgba(242, 237, 228, 0.16);
+  --rule-strong: rgba(242, 237, 228, 0.78);
+
+  --vermilion: #e5483f;
+  --vermilion-hover: #f2635b;
 }
