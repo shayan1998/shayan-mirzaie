@@ -72,6 +72,15 @@
           </svg>
         </button>
 
+        <button type="button" id="term-open" class="spotlight-trigger term-nav-btn" aria-label="Open Terminal mode" title="Press ` or ⌘J for Terminal mode">
+          <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+          <span class="term-nav-label">Terminal</span>
+          <kbd class="kbd">`</kbd>
+        </button>
+
         <button type="button" id="cmd-open" class="spotlight-trigger" aria-label="Open Spotlight search">
           <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
@@ -124,6 +133,12 @@
                 <span class="chevron" aria-hidden="true">›</span>
               </button>
             </div>
+
+            <button type="button" class="hero-term-hint reveal" data-open-terminal>
+              <span class="hero-term-icon" aria-hidden="true">&gt;_</span>
+              <span>Prefer a terminal? Press <kbd class="kbd">`</kbd> or <kbd class="kbd">⌘J</kbd></span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </button>
           </div>
 
           <!-- Editorial Portrait + Live Spec Sheet -->
@@ -373,7 +388,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year">2026</span> Shayan Mirzaie · Built with HTML, CSS &amp; Vanilla JS</span>
-      <span>Press <kbd class="kbd">⌘K</kbd> for Spotlight</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> for Spotlight · <kbd class="kbd">`</kbd> or <kbd class="kbd">⌘J</kbd> for Terminal</span>
     </div>
   </footer>
 
@@ -398,9 +413,56 @@
     </div>
   </div>
 
+  <!-- Interactive Terminal Mode (` or ⌘J) -->
+  <div class="term-backdrop" id="term-backdrop" role="dialog" aria-modal="true" aria-label="Interactive Terminal">
+    <div class="term-window" id="term-window">
+      <div class="term-titlebar">
+        <div class="term-lights">
+          <button type="button" id="term-close" class="term-light term-light-close" aria-label="Close terminal" title="Close (Esc)"></button>
+          <button type="button" id="term-minimize" class="term-light term-light-min" aria-label="Minimize terminal" title="Minimize"></button>
+          <button type="button" id="term-maximize" class="term-light term-light-max" aria-label="Toggle fullscreen terminal" title="Expand"></button>
+        </div>
+        <div class="term-title" id="term-title-cwd">shayan@portfolio: ~ — zsh</div>
+        <div class="term-title-hint"><kbd class="kbd">`</kbd> / <kbd class="kbd">ESC</kbd></div>
+      </div>
+
+      <div class="term-body" id="term-body">
+        <div class="term-output" id="term-output" aria-live="polite"></div>
+        <div class="term-input-row">
+          <span class="t-user">shayan@portfolio</span>
+          <span class="t-path" id="term-prompt-cwd">~</span>
+          <span class="t-sigil">%</span>
+          <input
+            type="text"
+            id="term-input"
+            class="term-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal command input"
+            placeholder="type 'help' or press Tab…"
+          />
+        </div>
+      </div>
+
+      <div class="term-chips" id="term-chips" aria-label="Quick commands">
+        <button type="button" class="term-chip" data-term-cmd="help">help</button>
+        <button type="button" class="term-chip" data-term-cmd="neofetch">neofetch</button>
+        <button type="button" class="term-chip" data-term-cmd="ls">ls</button>
+        <button type="button" class="term-chip" data-term-cmd="experience">experience</button>
+        <button type="button" class="term-chip" data-term-cmd="systems">systems</button>
+        <button type="button" class="term-chip" data-term-cmd="articles">articles</button>
+        <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+        <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/terminal.js"></script>
 </body>
 </html>

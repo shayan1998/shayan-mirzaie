@@ -40,6 +40,8 @@
   }
 
   /* ---------- Appearance Toggle (Apple Daylight / Titanium Dark) ---------- */
+  let setThemeMode = () => 'light';
+
   function initThemeToggle() {
     const btn = $('#theme-toggle');
     const meta = $('#theme-color-meta');
@@ -59,14 +61,22 @@
       } catch {
         // Ignore storage errors
       }
+      return isDark ? 'dark' : 'light';
     }
+
+    setThemeMode = (mode) => {
+      if (mode === 'toggle') {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        return applyTheme(next);
+      }
+      return applyTheme(mode === 'dark' ? 'dark' : 'light');
+    };
 
     const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     btn.setAttribute('aria-label', current === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
 
     btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      setThemeMode('toggle');
     });
   }
 
@@ -633,6 +643,7 @@
       { label: 'Perspective → Hands-on Architect', hint: 'Hero', run: () => { setLens('architect'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
       { label: 'Perspective → Overview', hint: 'Hero', run: () => { setLens('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
       { label: 'Toggle Light / Dark Appearance', hint: 'Theme', run: () => $('#theme-toggle')?.click() },
+      { label: 'Open Interactive Terminal', hint: '` or ⌘J', run: () => window.PORTFOLIO_TERMINAL?.open() },
       { label: 'Copy Email', hint: DATA.profile.email, run: () => copyEmail() },
       { label: 'Open GitHub', hint: 'github.com/shayan1998', run: () => window.open(DATA.profile.links.github, '_blank', 'noopener') },
       { label: 'Open LinkedIn', hint: 'linkedin.com', run: () => window.open(DATA.profile.links.linkedin, '_blank', 'noopener') },
@@ -765,5 +776,13 @@
 
     const yearEl = $('#year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    window.PORTFOLIO_APP = {
+      setLens,
+      setTheme: (mode) => setThemeMode(mode),
+      copyEmail,
+      showToast,
+      getArticles: () => articles,
+    };
   });
 })();
